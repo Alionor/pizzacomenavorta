@@ -11,25 +11,33 @@ public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+    @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "nome")
+    @Column(name = "nome", nullable = false)
     private String nome;
 
-    @Column(name = "cognome")
+    @Column(name = "cognome", nullable = false)
     private String cognome;
 
-    @Column(name = "indirizzo")
+    @Column(name = "indirizzo", nullable = false)
     private String indirizzo;
 
-    @Column(name = "attivo")
-    private boolean attivo = true;
+    @Column(name = "attivo", nullable = false)
+    private Boolean attivo = true;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "cliente")
     private Set<Ordine> ordini = new HashSet<>(0);
 
     public Cliente() {
+    }
+
+    public Cliente(Long id, String nome, String cognome, String indirizzo, Boolean attivo) {
+        this.id = id;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.indirizzo = indirizzo;
+        this.attivo = attivo;
     }
 
     public Long getId() {
@@ -64,11 +72,11 @@ public class Cliente {
         this.indirizzo = indirizzo;
     }
 
-    public boolean isAttivo() {
+    public Boolean isAttivo() {
         return attivo;
     }
 
-    public void setAttivo(boolean attivo) {
+    public void setAttivo(Boolean attivo) {
         this.attivo = attivo;
     }
 

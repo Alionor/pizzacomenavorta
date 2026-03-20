@@ -11,23 +11,23 @@ public class Pizza {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id")
+	@Column(name = "id", nullable = false)
 	private Long id;
 
-	@Column(name = "descrizione")
+	@Column(name = "descrizione", nullable = false)
 	private String descrizione;
 
-	@Column(name = "ingredienti")
+	@Column(name = "ingredienti", nullable = false)
 	private String ingredienti;
 
 	@Column(name = "datapubblicazione")
 	private Date dataPubblicazione;
 
-	@Column(name = "prezzobase")
+	@Column(name = "prezzobase", nullable = false)
 	private int prezzoBase;
 
-	@Column(name = "attiva")
-	private boolean attiva = true;
+	@Column(name = "attiva", nullable = false)
+	private Boolean attiva = true;
 
 	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "pizze")
 	private HashSet<Ordine> ordini = new HashSet<>();
@@ -75,11 +75,11 @@ public class Pizza {
 		this.prezzoBase = prezzoBase;
 	}
 
-	public boolean isAttiva() {
+	public Boolean isAttiva() {
 		return attiva;
 	}
 
-	public void setAttiva(boolean attiva) {
+	public void setAttiva(Boolean attiva) {
 		this.attiva = attiva;
 	}
 

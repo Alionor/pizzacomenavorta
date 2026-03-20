@@ -13,19 +13,19 @@ public class Ordine {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id")
+	@Column(name = "id", nullable = false)
 	private Long id;
 
-	@Column(name = "dataordine")
+	@Column(name = "dataordine", nullable = false)
 	private LocalDateTime dataOrdine;
 
-	@Column(name = "closed")
-	private boolean closed = false;
+	@Column(name = "closed", nullable = false)
+	private Boolean closed = false;
 
-	@Column(name = "codice")
+	@Column(name = "codice", nullable = false)
 	private String codice;
 
-	@Column(name = "costototaleordine")
+	@Column(name = "costototaleordine", nullable = false)
 	private float costoTotaleOrdine;
 
 	@ManyToOne (fetch = FetchType.LAZY)
@@ -56,11 +56,11 @@ public class Ordine {
 		this.dataOrdine = dataOrdine;
 	}
 
-	public boolean isClosed() {
+	public Boolean isClosed() {
 		return closed;
 	}
 
-	public void setClosed(boolean closed) {
+	public void setClosed(Boolean closed) {
 		this.closed = closed;
 	}
 
