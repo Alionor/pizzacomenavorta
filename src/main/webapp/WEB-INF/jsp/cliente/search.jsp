@@ -43,8 +43,8 @@
 								</div>
 							
 								<div class="col-md-6">
-									<label for="nickName" class="form-label">Nickname</label>
-									<input type="text" class="form-control" name="nickName" id="nickName" placeholder="Inserire il nickname"  >
+									<label for="indirizzo" class="form-label">Indirizzo</label>
+									<input type="text" class="form-control" name="indirizzo" id="indirizzo" placeholder="Inserire l'indirizzo"  >
 								</div>
 								
 								<div class="col-md-3">

@@ -39,8 +39,9 @@
             <div class='card-body'>
                 <a class="btn btn-primary " href="${pageContext.request.contextPath}/cliente/insert">Aggiungi nuovo
                     cliente</a>
+
                 <a href="${pageContext.request.contextPath }/cliente/search" class='btn btn-outline-secondary'>
-                    <i class='fa fa-chevron-left'></i> Torna alla Ricerca
+                    <i class='fa fa-chevron-left'></i> Vai alla Ricerca
                 </a>
 
                 <div class='table-responsive'>

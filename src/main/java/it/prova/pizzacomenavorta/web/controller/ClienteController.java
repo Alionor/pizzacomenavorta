@@ -3,10 +3,15 @@ package it.prova.pizzacomenavorta.web.controller;
 import it.prova.pizzacomenavorta.dto.ClienteDTO;
 import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.service.cliente.ClienteService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -27,38 +32,25 @@ public class ClienteController {
         return mv;
     }
 
-    /*@GetMapping("/insert")
-    public String createFilm(Model model) {
-        model.addAttribute("insert_film_attr", new FilmDTO());
-        model.addAttribute("pageMode", "insert");
-        return "film/insert";
+    @GetMapping("/insert")
+    public String createCliente(Model model) {
+        model.addAttribute("insert_cliente_attr", new ClienteDTO());
+        return "cliente/insert";
     }
 
-    // inietto la request perché ci potrebbe tornare utile per ispezionare i
-    // parametri
     @PostMapping("/save")
-    public String saveFilm(@Valid @ModelAttribute("insert_film_attr") FilmDTO filmDTO, BindingResult result,
-                           RedirectAttributes redirectAttrs, HttpServletRequest request) {
-
-        // se fosse un entity questa operazione sarebbe inutile perche provvederebbe
-        // da solo fare il binding dell'intero oggetto. Essendo un dto dobbiamo pensarci
-        // noi 'a mano'. Se validazione risulta ok devo caricare l'oggetto per
-        // visualizzarne nome e cognome nel campo testo
-        if (filmDTO.getRegista() == null || filmDTO.getRegista().getId() == null)
-            result.rejectValue("regista", "film.regista.notnull");
-        else
-            filmDTO.setRegista(RegistaDTO
-                    .buildRegistaDTOFromModel(registaService.caricaSingoloElemento(filmDTO.getRegista().getId())));
+    public String saveCliente(@Valid @ModelAttribute("insert_cliente_attr") ClienteDTO clienteDTO, BindingResult result,
+                              RedirectAttributes redirectAttrs, HttpServletRequest request) {
 
         if (result.hasErrors()) {
-            return "film/insert";
+            return "cliente/insert";
         }
-        filmService.inserisciNuovo(filmDTO.buildFilmModel());
+        clienteService.inserisciNuovo(clienteDTO.buildClienteModel());
 
         redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");
-        return "redirect:/film";
+        return "redirect:/cliente";
     }
-
+/*
     @GetMapping("/search")
     public String searchFilm(Model model) {
         model.addAttribute("registi_list_attribute",

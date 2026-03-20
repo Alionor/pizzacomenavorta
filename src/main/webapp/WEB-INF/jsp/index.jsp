@@ -77,10 +77,10 @@
 			        <div class="feature-icon bg-primary bg-gradient">
 			          <svg class="bi" width="1em" height="1em"><use xlink:href="#people-circle"/></svg>
 			        </div>
-			        <h2>Cliente</h2>
+			        <h2>Cerca cliente</h2>
 			        <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-			        <a href="${pageContext.request.contextPath}/cliente" class="icon-link">
-			          Vai alla funzionalit�
+			        <a href="${pageContext.request.contextPath}/cliente/insert" class="icon-link">
+			          Inserisci nuovo cliente
 			          <svg class="bi" width="1em" height="1em"><use xlink:href="#chevron-right"/></svg>
 			        </a>
 			      </div>
