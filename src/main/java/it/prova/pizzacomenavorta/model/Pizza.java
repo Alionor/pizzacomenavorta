@@ -1,0 +1,105 @@
+package it.prova.pizzacomenavorta.model;
+
+import jakarta.persistence.*;
+
+import java.util.Date;
+import java.util.HashSet;
+
+@Entity
+@Table(name = "film")
+public class Pizza {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "id")
+	private Long id;
+
+	@Column(name = "descrizione")
+	private String descrizione;
+
+	@Column(name = "ingredienti")
+	private String ingredienti;
+
+	@Column(name = "datapubblicazione")
+	private Date dataPubblicazione;
+
+	@Column(name = "prezzobase")
+	private int prezzoBase;
+
+	@Column(name = "attiva")
+	private boolean attiva = true;
+
+	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "pizze")
+	private HashSet<Ordine> ordini = new HashSet<>();
+
+	public Pizza() {
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getDescrizione() {
+		return descrizione;
+	}
+
+	public void setDescrizione(String descrizione) {
+		this.descrizione = descrizione;
+	}
+
+	public String getIngredienti() {
+		return ingredienti;
+	}
+
+	public void setIngredienti(String ingredienti) {
+		this.ingredienti = ingredienti;
+	}
+
+	public Date getDataPubblicazione() {
+		return dataPubblicazione;
+	}
+
+	public void setDataPubblicazione(Date dataPubblicazione) {
+		this.dataPubblicazione = dataPubblicazione;
+	}
+
+	public int getPrezzoBase() {
+		return prezzoBase;
+	}
+
+	public void setPrezzoBase(int prezzoBase) {
+		this.prezzoBase = prezzoBase;
+	}
+
+	public boolean isAttiva() {
+		return attiva;
+	}
+
+	public void setAttiva(boolean attiva) {
+		this.attiva = attiva;
+	}
+
+	public HashSet<Ordine> getOrdini() {
+		return ordini;
+	}
+
+	public void setOrdini(HashSet<Ordine> ordini) {
+		this.ordini = ordini;
+	}
+
+	@Override
+	public String toString() {
+		return "Pizza{" +
+				"id=" + id +
+				", descrizione='" + descrizione + '\'' +
+				", ingredienti='" + ingredienti + '\'' +
+				", dataPubblicazione=" + dataPubblicazione +
+				", prezzoBase=" + prezzoBase +
+				", attiva=" + attiva +
+				'}';
+	}
+}
