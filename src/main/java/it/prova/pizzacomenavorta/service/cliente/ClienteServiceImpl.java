@@ -30,18 +30,18 @@ public class ClienteServiceImpl implements ClienteService {
     }*/
 
     @Transactional
-    public void aggiorna(Cliente filmInstance) {
-        clienteRepository.save(filmInstance);
+    public void aggiorna(Cliente clienteInstance) {
+        clienteRepository.save(clienteInstance);
     }
 
     @Transactional
-    public void inserisciNuovo(Cliente filmInstance) {
-        clienteRepository.save(filmInstance);
+    public void inserisciNuovo(Cliente clienteInstance) {
+        clienteRepository.save(clienteInstance);
     }
 
     @Transactional
-    public void disattiva(Long idClienteDaDisabilitare) {
-        clienteRepository.disableClient(idClienteDaDisabilitare);
+    public void disattiva(boolean isAttivo, Long idClienteDaDisabilitare) {
+        clienteRepository.disableClient(isAttivo, idClienteDaDisabilitare);
     }
 
     @Transactional(readOnly = true)

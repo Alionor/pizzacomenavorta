@@ -12,11 +12,11 @@ public interface ClienteService {
 
     //public Cliente caricaSingoloElementoEager(Long id);
 
-    public void aggiorna(Cliente filmInstance);
+    public void aggiorna(Cliente clienteInstance);
 
-    public void inserisciNuovo(Cliente filmInstance);
+    public void inserisciNuovo(Cliente clienteInstance);
 
-    public void disattiva(Long idClienteToDelete);
+    public void disattiva(boolean isAttivo, Long idClienteToDelete);
 
     public List<Cliente> findByExample(Cliente example);
 

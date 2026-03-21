@@ -33,8 +33,10 @@
 
 
         <div class='card'>
-            <div class='card-header' style="background-color: navajowhite">
+            <div class='card-header d-flex flex-row justify-content-between' style="background-color: navajowhite">
                 <h5>Lista Clienti</h5>
+                <a class="btn  btn-sm" style="background-color: #ff8011"
+                   href="${pageContext.request.contextPath}/cliente${clienteItem.id}">Lista completa</a>
             </div>
             <div class='card-body p-4' style="background-color: floralwhite">
 
@@ -50,9 +52,9 @@
                     <table class='table table-striped '>
                         <thead>
                         <tr>
-                            <th style="width: 20%">Nome</th>
-                            <th style="width: 20%">Cognome</th>
-                            <th style="width: 32%">Indirizzo</th>
+                            <th style="width: 18%">Nome</th>
+                            <th style="width: 18%">Cognome</th>
+                            <th style="width: 27%">Indirizzo</th>
                             <th style="width: 8%">Status</th>
                         </tr>
                         </thead>
@@ -63,11 +65,13 @@
                                 <td>${clienteItem.cognome }</td>
                                 <td>${clienteItem.indirizzo }</td>
                                 <td>${clienteItem.attivo == true ? "Attivo" : "Disattivo" }</td>
-                                <td>
-                                    <a class="btn  btn-sm btn-outline-secondary" href="laservletpervisualizzare">Visualizza</a>
-                                    <a class="btn  btn-sm btn-outline-primary ml-2 mr-2"
-                                       href="${pageContext.request.contextPath}/regista/edit/${clienteItem.id}">Modifica</a>
-                                    <a class="btn btn-outline-danger btn-sm" href="laservletperdisattivare">${clienteItem.attivo == false ? "Attiva" : "Disattiva" }</a>
+                                <td class="d-flex justify-content-start">
+                                    <a class="btn  btn-sm btn-outline-secondary me-1" style= "margin-left: 2rem" href="laservletpervisualizzare">Visualizza</a>
+                                    <a class="btn  btn-sm btn-outline-primary me-1"
+                                       href="${pageContext.request.contextPath}/cliente/edit/${clienteItem.id}">Modifica</a>
+                                    <form action="${pageContext.request.contextPath}/cliente/delete/${clienteItem.id}" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">${clienteItem.attivo == false ? "Attiva" : "Disattiva" }</button>
+                                    </form>
                                 </td>
                             </tr>
                         </c:forEach>
@@ -91,3 +95,8 @@
 
 </body>
 </html>
+
+<script>
+
+
+</script>

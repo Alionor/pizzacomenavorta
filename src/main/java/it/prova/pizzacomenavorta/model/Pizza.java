@@ -6,7 +6,7 @@ import java.util.Date;
 import java.util.HashSet;
 
 @Entity
-@Table(name = "film")
+@Table(name = "pizza")
 public class Pizza {
 
 	@Id

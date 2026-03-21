@@ -60,10 +60,22 @@ public class ClienteController {
     }
 
     @PostMapping("/list")
-    public String listClienti(ClienteDTO filmExample, ModelMap model) {
-        List<Cliente> clienti = clienteService.findByExample(filmExample.buildClienteModel());
+    public String listClienti(ClienteDTO clienteExample, ModelMap model) {
+        List<Cliente> clienti = clienteService.findByExample(clienteExample.buildClienteModel());
         model.addAttribute("cliente_list_attribute", ClienteDTO.createClienteDTOListFromModelList(clienti));
-        return "film/list";
+        return "cliente/list";
+    }
+
+    @PostMapping("/delete/{idCliente}")
+    public String disableCliente(@PathVariable Long idCliente, Model model) throws Exception {
+        try {
+            Cliente clienteDaDisattivare = clienteService.caricaSingoloElemento(idCliente);
+            clienteService.disattiva(!clienteDaDisattivare.isAttivo(), clienteDaDisattivare.getId());
+        } catch (RuntimeException e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            throw new RuntimeException();
+        }
+        return "redirect:/cliente";
     }
 /*
     @GetMapping("/show/{idFilm}")
@@ -72,26 +84,25 @@ public class ClienteController {
                 FilmDTO.buildFilmDTOFromModel(filmService.caricaSingoloElementoEager(idFilm), true));
         return "film/show";
     }
-
-    @GetMapping("/edit/{idFilm}")
-    public String editFilm(@PathVariable(required = true) Long idFilm, Model model) {
-        model.addAttribute("insert_film_attr",
-                FilmDTO.buildFilmDTOFromModel(filmService.caricaSingoloElemento(idFilm), true));
-        model.addAttribute("pageMode", "edit");
-        return "film/edit";
+*/
+    @GetMapping("/edit/{idCliente}")
+    public String editCliente(@PathVariable(required = true) Long idCliente, Model model) {
+        model.addAttribute("insert_cliente_attr",
+                ClienteDTO.buildClienteDTOFromModel(clienteService.caricaSingoloElemento(idCliente)));
+        return "cliente/edit";
     }
 
     @PostMapping("/update")
-    public String updateFilm(@Valid @ModelAttribute("insert_film_attr") FilmDTO filmDTO, BindingResult result,
+    public String updateCliente(@Valid @ModelAttribute("insert_cliente_attr") ClienteDTO clienteDTO, BindingResult result,
                              RedirectAttributes redirectAttrs, HttpServletRequest request) {
 
         if (result.hasErrors()) {
-            return "film/insert";
+            return "cliente/edit";
         }
-        filmService.aggiorna(filmDTO.buildFilmModel());
+        clienteService.aggiorna(clienteDTO.buildClienteModel());
 
         redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");
-        return "redirect:/film";
-    }*/
+        return "redirect:/cliente";
+    }
 
 }

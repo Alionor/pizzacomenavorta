@@ -18,14 +18,14 @@ public class CustomClienteRepositoryImpl implements CustomClienteRepository {
     public List<Cliente> findByExample(Cliente example) {
         StringBuilder queryBuilder = new StringBuilder("SELECT DISTINCT c FROM Cliente c");
 
-        if (example.getOrdini() != null) {
+        if (example.getOrdini() != null && example.getOrdini().size() != 0) {
             queryBuilder.append(" JOIN c.ordini o");
         }
         queryBuilder.append(" WHERE c.id = c.id");
         if (StringUtils.isNotEmpty(example.getNome())) queryBuilder.append(" and c.nome like :nome");
         if (StringUtils.isNotEmpty(example.getCognome())) queryBuilder.append(" and c.cognome like :cognome");
         if (StringUtils.isNotEmpty(example.getIndirizzo())) queryBuilder.append(" and c.indirizzo like :indirizzo");
-        queryBuilder.append(" and c.attivo = :attivo");
+        if (example.isAttivo() != null) queryBuilder.append(" and c.attivo = :attivo");
         if (example.getOrdini() != null && !example.getOrdini().isEmpty()) {
             queryBuilder.append(" and o.id in :ordiniId");
         }
@@ -37,7 +37,7 @@ public class CustomClienteRepositoryImpl implements CustomClienteRepository {
             query.setParameter("cognome", "%" + example.getCognome() + "%");
         if (StringUtils.isNotEmpty(example.getIndirizzo()))
             query.setParameter("indirizzo", "%" + example.getIndirizzo() + "%");
-        query.setParameter("attivo", example.isAttivo());
+        if (example.isAttivo() != null) query.setParameter("attivo", example.isAttivo());
         if (example.getOrdini() != null && !example.getOrdini().isEmpty()) {
             List<Long> ordiniId = example.getOrdini().stream()
                     .filter(o -> o.getId() != null)
