@@ -66,7 +66,7 @@
                                 <td>${clienteItem.indirizzo }</td>
                                 <td>${clienteItem.attivo == true ? "Attivo" : "Disattivo" }</td>
                                 <td class="d-flex justify-content-start">
-                                    <a class="btn  btn-sm btn-outline-secondary me-1" style= "margin-left: 2rem" href="laservletpervisualizzare">Visualizza</a>
+                                    <a class="btn  btn-sm btn-outline-secondary me-1" style= "margin-left: 2rem" href="${pageContext.request.contextPath}/cliente/show/${clienteItem.id}" >Visualizza</a>
                                     <a class="btn  btn-sm btn-outline-primary me-1"
                                        href="${pageContext.request.contextPath}/cliente/edit/${clienteItem.id}">Modifica</a>
                                     <form action="${pageContext.request.contextPath}/cliente/delete/${clienteItem.id}" method="post" style="display:inline;">

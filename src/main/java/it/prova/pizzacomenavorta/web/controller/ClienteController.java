@@ -77,14 +77,14 @@ public class ClienteController {
         }
         return "redirect:/cliente";
     }
-/*
-    @GetMapping("/show/{idFilm}")
-    public String showFilm(@PathVariable(required = true) Long idFilm, Model model) {
-        model.addAttribute("show_film_attr",
-                FilmDTO.buildFilmDTOFromModel(filmService.caricaSingoloElementoEager(idFilm), true));
-        return "film/show";
+
+    @GetMapping("/show/{idCliente}")
+    public String showCliente(@PathVariable(required = true) Long idCliente, Model model) {
+        model.addAttribute("show_cliente_attr",
+                ClienteDTO.buildClienteDTOFromModel(clienteService.caricaSingoloElemento(idCliente)));
+        return "cliente/show";
     }
-*/
+
     @GetMapping("/edit/{idCliente}")
     public String editCliente(@PathVariable(required = true) Long idCliente, Model model) {
         model.addAttribute("insert_cliente_attr",
