@@ -33,25 +33,27 @@
 
 
         <div class='card'>
-            <div class='card-header'>
+            <div class='card-header' style="background-color: navajowhite">
                 <h5>Lista Clienti</h5>
             </div>
-            <div class='card-body'>
-                <a class="btn btn-primary " href="${pageContext.request.contextPath}/cliente/insert">Aggiungi nuovo
+            <div class='card-body p-4' style="background-color: floralwhite">
+
+                <div class="d-flex justify-content-end mb-3">
+                <a class='btn me-2' style="background-color: #ff8011" href="${pageContext.request.contextPath}/cliente/insert">Nuovo
                     cliente</a>
 
-                <a href="${pageContext.request.contextPath }/cliente/search" class='btn btn-outline-secondary'>
-                    <i class='fa fa-chevron-left'></i> Vai alla Ricerca
+                <a style="background-color: #ff8011" href="${pageContext.request.contextPath }/cliente/search" class='btn'>
+                    <i class='fa fa-chevron-left'></i> Cerca clienti
                 </a>
-
+                </div>
                 <div class='table-responsive'>
                     <table class='table table-striped '>
                         <thead>
                         <tr>
-                            <th>Nome</th>
-                            <th>Cognome</th>
-                            <th>Indirizzo</th>
-                            <th>Status</th>
+                            <th style="width: 20%">Nome</th>
+                            <th style="width: 20%">Cognome</th>
+                            <th style="width: 32%">Indirizzo</th>
+                            <th style="width: 8%">Status</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -60,12 +62,12 @@
                                 <td>${clienteItem.nome }</td>
                                 <td>${clienteItem.cognome }</td>
                                 <td>${clienteItem.indirizzo }</td>
-                                <td>${clienteItem.attivo }</td>
+                                <td>${clienteItem.attivo == true ? "Attivo" : "Disattivo" }</td>
                                 <td>
                                     <a class="btn  btn-sm btn-outline-secondary" href="laservletpervisualizzare">Visualizza</a>
                                     <a class="btn  btn-sm btn-outline-primary ml-2 mr-2"
                                        href="${pageContext.request.contextPath}/regista/edit/${clienteItem.id}">Modifica</a>
-                                    <a class="btn btn-outline-danger btn-sm" href="laservletperdisattivare">Disattiva</a>
+                                    <a class="btn btn-outline-danger btn-sm" href="laservletperdisattivare">${clienteItem.attivo == false ? "Attiva" : "Disattiva" }</a>
                                 </td>
                             </tr>
                         </c:forEach>
