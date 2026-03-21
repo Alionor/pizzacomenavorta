@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
@@ -50,21 +51,21 @@ public class ClienteController {
         redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");
         return "redirect:/cliente";
     }
-/*
+
     @GetMapping("/search")
-    public String searchFilm(Model model) {
-        model.addAttribute("registi_list_attribute",
-                RegistaDTO.createRegistaDTOListFromModelList(registaService.listAllElements()));
-        return "film/search";
+    public String searchCliente(Model model) {
+        model.addAttribute("cliente_list_attribute",
+                ClienteDTO.createClienteDTOListFromModelList(clienteService.listAllElements()));
+        return "cliente/search";
     }
 
     @PostMapping("/list")
-    public String listFilms(FilmDTO filmExample, ModelMap model) {
-        List<Film> films = filmService.findByExample(filmExample.buildFilmModel());
-        model.addAttribute("film_list_attribute", FilmDTO.createFilmDTOListFromModelList(films, false));
+    public String listClienti(ClienteDTO filmExample, ModelMap model) {
+        List<Cliente> clienti = clienteService.findByExample(filmExample.buildClienteModel());
+        model.addAttribute("cliente_list_attribute", ClienteDTO.createClienteDTOListFromModelList(clienti));
         return "film/list";
     }
-
+/*
     @GetMapping("/show/{idFilm}")
     public String showFilm(@PathVariable(required = true) Long idFilm, Model model) {
         model.addAttribute("show_film_attr",
