@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "ordine")
@@ -24,7 +25,7 @@ public class Ordine {
 	private String codice;
 
 	@Column(name = "costototaleordine", nullable = false)
-	private float costoTotaleOrdine;
+	private Float costoTotaleOrdine;
 
 	@ManyToOne (fetch = FetchType.LAZY)
 	@JoinColumn (name = "cliente_id", nullable = false)
@@ -33,7 +34,7 @@ public class Ordine {
 	@ManyToMany (fetch = FetchType.LAZY)
 	@JoinTable (name = "pizza_ordine", joinColumns = @JoinColumn(name = "pizza_id", referencedColumnName = "id"),
 	inverseJoinColumns = @JoinColumn(name = "ordine_id", referencedColumnName = "id"))
-			private HashSet<Pizza> pizze = new HashSet<>();
+			private Set<Pizza> pizze = new HashSet<>();
 
 	public Ordine() {
 	}
@@ -70,11 +71,11 @@ public class Ordine {
 		this.codice = codice;
 	}
 
-	public float getCostoTotaleOrdine() {
+	public Float getCostoTotaleOrdine() {
 		return costoTotaleOrdine;
 	}
 
-	public void setCostoTotaleOrdine(float costoTotaleOrdine) {
+	public void setCostoTotaleOrdine(Float costoTotaleOrdine) {
 		this.costoTotaleOrdine = costoTotaleOrdine;
 	}
 
@@ -86,7 +87,7 @@ public class Ordine {
 		this.cliente = cliente;
 	}
 
-	public HashSet<Pizza> getPizze() {
+	public Set<Pizza> getPizze() {
 		return pizze;
 	}
 

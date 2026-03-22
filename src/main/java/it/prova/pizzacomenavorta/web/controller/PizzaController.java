@@ -1,5 +1,6 @@
 package it.prova.pizzacomenavorta.web.controller;
 
+import it.prova.pizzacomenavorta.dto.ClienteDTO;
 import it.prova.pizzacomenavorta.dto.PizzaDTO;
 import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.model.Pizza;
@@ -9,6 +10,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -32,7 +34,9 @@ public class PizzaController {
 
     @GetMapping("/insert")
     public String createPizza(Model model) {
-        model.addAttribute("insert_pizza_attr", new PizzaDTO());
+        PizzaDTO pizzaDto = new PizzaDTO();
+        pizzaDto.setAttiva(true);
+        model.addAttribute("insert_pizza_attr", pizzaDto);
         return "pizza/insert";
     }
 
@@ -57,6 +61,27 @@ public class PizzaController {
             throw new RuntimeException();
         }
         return "redirect:/pizza";
+    }
+
+    @GetMapping("/search")
+    public String searchPizza(Model model) {
+        model.addAttribute("pizza_list_attribute",
+                PizzaDTO.createPizzaDTOListFromModelList(pizzaService.listAllElements()));
+        return "pizza/search";
+    }
+
+    @PostMapping("/list")
+    public String listPizze(@ModelAttribute PizzaDTO pizzaExample,
+                            BindingResult result,
+                            ModelMap model) {
+
+        if (result.hasErrors()) {
+            result.getAllErrors().forEach(e -> System.out.println(e));
+            return "pizza/search";
+        }
+        List<Pizza> pizze = pizzaService.findByExample(pizzaExample.buildPizzaModel());
+        model.addAttribute("pizza_list_attribute", PizzaDTO.createPizzaDTOListFromModelList(pizze));
+        return "pizza/list";
     }
 
 

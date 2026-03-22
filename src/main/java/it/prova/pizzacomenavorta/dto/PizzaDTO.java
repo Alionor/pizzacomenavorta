@@ -3,6 +3,7 @@ package it.prova.pizzacomenavorta.dto;
 import it.prova.pizzacomenavorta.model.Pizza;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -15,15 +16,16 @@ public class PizzaDTO {
     private String descrizione;
     @NotBlank
     private String ingredienti;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate dataPubblicazione;
     @DecimalMin("0.0")
-    private float prezzoBase;
-    private Boolean attiva = true;
+    private Float prezzoBase;
+    private Boolean attiva;
 
     public PizzaDTO() {
     }
 
-    public PizzaDTO(Long id, String descrizione, String ingredienti, LocalDate dataPubblicazione, float prezzoBase, Boolean attiva) {
+    public PizzaDTO(Long id, String descrizione, String ingredienti, LocalDate dataPubblicazione, Float prezzoBase, Boolean attiva) {
         this.id = id;
         this.descrizione = descrizione;
         this.ingredienti = ingredienti;
@@ -64,11 +66,11 @@ public class PizzaDTO {
         this.dataPubblicazione = dataPubblicazione;
     }
 
-    public float getPrezzoBase() {
+    public Float getPrezzoBase() {
         return prezzoBase;
     }
 
-    public void setPrezzoBase(float prezzoBase) {
+    public void setPrezzoBase(Float prezzoBase) {
         this.prezzoBase = prezzoBase;
     }
 

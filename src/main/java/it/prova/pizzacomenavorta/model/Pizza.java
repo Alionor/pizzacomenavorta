@@ -25,7 +25,7 @@ public class Pizza {
 	private LocalDate dataPubblicazione;
 
 	@Column(name = "prezzobase", nullable = false)
-	private float prezzoBase;
+	private Float prezzoBase;
 
 	@Column(name = "attiva", nullable = false)
 	private Boolean attiva = true;
@@ -36,7 +36,7 @@ public class Pizza {
 	public Pizza() {
 	}
 
-	public Pizza(Long id, String descrizione, String ingredienti, LocalDate dataPubblicazione, float prezzoBase, Boolean attiva) {
+	public Pizza(Long id, String descrizione, String ingredienti, LocalDate dataPubblicazione, Float prezzoBase, Boolean attiva) {
 		this.id = id;
 		this.descrizione = descrizione;
 		this.ingredienti = ingredienti;
@@ -77,11 +77,11 @@ public class Pizza {
 		this.dataPubblicazione = dataPubblicazione;
 	}
 
-	public float getPrezzoBase() {
+	public Float getPrezzoBase() {
 		return prezzoBase;
 	}
 
-	public void setPrezzoBase(float prezzoBase) {
+	public void setPrezzoBase(Float prezzoBase) {
 		this.prezzoBase = prezzoBase;
 	}
 
