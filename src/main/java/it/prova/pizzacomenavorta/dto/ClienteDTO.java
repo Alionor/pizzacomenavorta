@@ -16,7 +16,7 @@ public class ClienteDTO {
     private String cognome;
     @NotBlank
     private String indirizzo;
-    private Boolean attivo = true;
+    private Boolean attivo;
 
 /*
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "cliente")

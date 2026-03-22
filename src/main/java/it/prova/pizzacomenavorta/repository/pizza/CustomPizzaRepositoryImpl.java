@@ -24,9 +24,9 @@ public class CustomPizzaRepositoryImpl implements CustomPizzaRepository {
         if (StringUtils.isNotEmpty(example.getDescrizione())) queryBuilder.append(" and p.descrizione like :descrizione");
         if (StringUtils.isNotEmpty(example.getIngredienti())) queryBuilder.append(" and p.ingredienti like :ingredienti");
         if (StringUtils.isNotEmpty(example.getDataPubblicazione() != null ? example.getDataPubblicazione().toString() : null))
-            queryBuilder.append(" and f.dataPubblicazione = :dataPubblicazione");
+            queryBuilder.append(" and p.dataPubblicazione = :dataPubblicazione");
         if (example.getPrezzoBase() != null)
-            queryBuilder.append(" and f.prezzoBase = :prezzoBase");
+            queryBuilder.append(" and p.prezzoBase = :prezzoBase");
         if (example.isAttiva() != null) queryBuilder.append(" and p.attiva = :attiva");
         if (example.getOrdini() != null && !example.getOrdini().isEmpty()) {
             queryBuilder.append(" and o.id in :ordiniId");

@@ -1,6 +1,7 @@
 package it.prova.pizzacomenavorta.web.controller;
 
 import it.prova.pizzacomenavorta.dto.ClienteDTO;
+import it.prova.pizzacomenavorta.dto.PizzaDTO;
 import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.service.cliente.ClienteService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -35,7 +36,9 @@ public class ClienteController {
 
     @GetMapping("/insert")
     public String createCliente(Model model) {
-        model.addAttribute("insert_cliente_attr", new ClienteDTO());
+        ClienteDTO clienteDTO = new ClienteDTO();
+        clienteDTO.setAttivo(true);
+        model.addAttribute("insert_cliente_attr", clienteDTO);
         return "cliente/insert";
     }
 
