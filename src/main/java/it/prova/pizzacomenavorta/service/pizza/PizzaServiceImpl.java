@@ -24,7 +24,7 @@ public class PizzaServiceImpl implements PizzaService {
 
     @Override
     public Pizza caricaSingoloElemento(Long id) {
-        return null;
+        return pizzaRepository.findById(id).orElse(null);
     }
 
     @Override
@@ -38,8 +38,9 @@ public class PizzaServiceImpl implements PizzaService {
     }
 
     @Override
+    @Transactional
     public void disattiva(boolean isAttiva, Long idPizzaToDisable) {
-
+        pizzaRepository.disablePizza(isAttiva, idPizzaToDisable);
     }
 
     @Override
