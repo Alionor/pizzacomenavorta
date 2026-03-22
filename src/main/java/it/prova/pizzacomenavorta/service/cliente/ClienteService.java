@@ -16,7 +16,7 @@ public interface ClienteService {
 
     public void inserisciNuovo(Cliente clienteInstance);
 
-    public void disattiva(boolean isAttivo, Long idClienteToDelete);
+    public void disattiva(boolean isAttivo, Long idClienteToDisable);
 
     public List<Cliente> findByExample(Cliente example);
 

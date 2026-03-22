@@ -1,4 +1,49 @@
 package it.prova.pizzacomenavorta.service.pizza;
 
-public class PizzaServiceImpl {
+import it.prova.pizzacomenavorta.model.Cliente;
+import it.prova.pizzacomenavorta.model.Pizza;
+import it.prova.pizzacomenavorta.repository.pizza.PizzaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class PizzaServiceImpl implements PizzaService {
+
+    @Autowired
+    private PizzaRepository pizzaRepository;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Pizza> listAllElements() {
+        return (List<Pizza>) pizzaRepository.findAll();
+    }
+
+
+    @Override
+    public Pizza caricaSingoloElemento(Long id) {
+        return null;
+    }
+
+    @Override
+    public void aggiorna(Pizza pizzaInstance) {
+
+    }
+
+    @Override
+    public void inserisciNuovo(Pizza pizzaInstance) {
+
+    }
+
+    @Override
+    public void disattiva(boolean isAttiva, Long idPizzaToDisable) {
+
+    }
+
+    @Override
+    public List<Pizza> findByExample(Pizza example) {
+        return List.of();
+    }
 }

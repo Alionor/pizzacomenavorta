@@ -24,7 +24,7 @@ public class Pizza {
 	private Date dataPubblicazione;
 
 	@Column(name = "prezzobase", nullable = false)
-	private int prezzoBase;
+	private Integer prezzoBase;
 
 	@Column(name = "attiva", nullable = false)
 	private Boolean attiva = true;
@@ -67,11 +67,11 @@ public class Pizza {
 		this.dataPubblicazione = dataPubblicazione;
 	}
 
-	public int getPrezzoBase() {
+	public Integer getPrezzoBase() {
 		return prezzoBase;
 	}
 
-	public void setPrezzoBase(int prezzoBase) {
+	public void setPrezzoBase(Integer prezzoBase) {
 		this.prezzoBase = prezzoBase;
 	}
 
