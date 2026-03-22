@@ -1,8 +1,6 @@
 package it.prova.pizzacomenavorta.web.controller;
 
-import it.prova.pizzacomenavorta.dto.ClienteDTO;
 import it.prova.pizzacomenavorta.dto.PizzaDTO;
-import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.model.Pizza;
 import it.prova.pizzacomenavorta.service.pizza.PizzaService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -26,9 +24,9 @@ public class PizzaController {
 
     @GetMapping
     public String listAllPizza(Model model) {
-        List<Pizza> clienti = pizzaService.listAllElements();
+        List<Pizza> pizze = pizzaService.listAllElements();
         model.addAttribute("pizza_list_attribute",
-                PizzaDTO.createPizzaDTOListFromModelList(clienti));
+                PizzaDTO.createPizzaDTOListFromModelList(pizze));
         return "pizza/list";
     }
 
@@ -104,5 +102,11 @@ public class PizzaController {
         return "redirect:/pizza";
     }
 
+    @GetMapping("/show/{idPizza}")
+    public String showPizza(@PathVariable(required = true) Long idPizza, Model model) {
+        model.addAttribute("show_pizza_attr",
+                PizzaDTO.buildPizzaDTOFromModel(pizzaService.caricaSingoloElemento(idPizza)));
+        return "pizza/show";
+    }
 
 }

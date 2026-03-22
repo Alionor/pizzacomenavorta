@@ -53,7 +53,7 @@
 
                         <dl class="row m-4">
                             <dt class="col-sm-4 text-right">Stato:</dt>
-                            <dd class="col-sm-8">${show_cliente_attr.attivo}</dd>
+                            <dd class="col-sm-8">${show_cliente_attr.attivo == true ? "Attivo" : "Disattivo"}</dd>
                         </dl>
 
                     </div>
