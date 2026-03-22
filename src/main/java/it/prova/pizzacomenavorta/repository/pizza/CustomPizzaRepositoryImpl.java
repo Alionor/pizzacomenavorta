@@ -25,7 +25,7 @@ public class CustomPizzaRepositoryImpl implements CustomPizzaRepository {
         if (StringUtils.isNotEmpty(example.getIngredienti())) queryBuilder.append(" and p.ingredienti like :ingredienti");
         if (StringUtils.isNotEmpty(example.getDataPubblicazione() != null ? example.getDataPubblicazione().toString() : null))
             queryBuilder.append(" and f.dataPubblicazione = :dataPubblicazione");
-        if (StringUtils.isNotEmpty(example.getPrezzoBase() != null ? example.getPrezzoBase().toString() : null)) queryBuilder.append(" and f.prezzoBase = :prezzoBase");
+        if (example.getPrezzoBase() != 0) queryBuilder.append(" and f.prezzoBase = :prezzoBase");
         if (example.isAttiva() != null) queryBuilder.append(" and p.attiva = :attiva");
         if (example.getOrdini() != null && !example.getOrdini().isEmpty()) {
             queryBuilder.append(" and o.id in :ordiniId");
@@ -37,7 +37,7 @@ public class CustomPizzaRepositoryImpl implements CustomPizzaRepository {
             query.setParameter("ingredienti", "%" + example.getIngredienti() + "%");
         if (StringUtils.isNotEmpty(example.getDataPubblicazione() != null ? example.getDataPubblicazione().toString() : null))
             query.setParameter("dataPubblicazione", example.getDataPubblicazione());
-        if (StringUtils.isNotEmpty(example.getPrezzoBase() != null ? example.getPrezzoBase().toString() : null))
+        if (example.getPrezzoBase() != 0)
             query.setParameter("prezzoBase", example.getPrezzoBase());
         if (example.isAttiva() != null) query.setParameter("attiva", example.isAttiva());
         if (example.getOrdini() != null && !example.getOrdini().isEmpty()) {

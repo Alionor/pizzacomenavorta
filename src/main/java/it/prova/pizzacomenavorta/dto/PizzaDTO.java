@@ -1,9 +1,10 @@
 package it.prova.pizzacomenavorta.dto;
 
 import it.prova.pizzacomenavorta.model.Pizza;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -14,15 +15,15 @@ public class PizzaDTO {
     private String descrizione;
     @NotBlank
     private String ingredienti;
-    private Date dataPubblicazione;
-    @NotBlank
-    private Integer prezzoBase;
+    private LocalDate dataPubblicazione;
+    @DecimalMin("0.0")
+    private float prezzoBase;
     private Boolean attiva = true;
 
     public PizzaDTO() {
     }
 
-    public PizzaDTO(Long id, String descrizione, String ingredienti, Date dataPubblicazione, Integer prezzoBase, Boolean attiva) {
+    public PizzaDTO(Long id, String descrizione, String ingredienti, LocalDate dataPubblicazione, float prezzoBase, Boolean attiva) {
         this.id = id;
         this.descrizione = descrizione;
         this.ingredienti = ingredienti;
@@ -55,19 +56,19 @@ public class PizzaDTO {
         this.ingredienti = ingredienti;
     }
 
-    public Date getDataPubblicazione() {
+    public LocalDate getDataPubblicazione() {
         return dataPubblicazione;
     }
 
-    public void setDataPubblicazione(Date dataPubblicazione) {
+    public void setDataPubblicazione(LocalDate dataPubblicazione) {
         this.dataPubblicazione = dataPubblicazione;
     }
 
-    public Integer getPrezzoBase() {
+    public float getPrezzoBase() {
         return prezzoBase;
     }
 
-    public void setPrezzoBase(Integer prezzoBase) {
+    public void setPrezzoBase(float prezzoBase) {
         this.prezzoBase = prezzoBase;
     }
 
@@ -79,11 +80,15 @@ public class PizzaDTO {
         this.attiva = attiva;
     }
 
+    public Pizza buildPizzaModel() {
+        return new Pizza(this.id, this.descrizione, this.ingredienti, this.dataPubblicazione, this.prezzoBase, this.attiva);
+    }
+
     public static PizzaDTO buildPizzaDTOFromModel(Pizza pizzaModel) {
         PizzaDTO result = new PizzaDTO(pizzaModel.getId(), pizzaModel.getDescrizione(), pizzaModel.getIngredienti(),
                 pizzaModel.getDataPubblicazione(), pizzaModel.getPrezzoBase(), pizzaModel.isAttiva());
 /*        if (includeOrdini)
-            result.setOrdini(ClienteDTO.buildClienteDTOFromModel(pizzaModel.getOrdini()));
+            result.setOrdini(PizzaDTO.buildPizzaDTOFromModel(pizzaModel.getOrdini()));
 */        return result;
     }
 

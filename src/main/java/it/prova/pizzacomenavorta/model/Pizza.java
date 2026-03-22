@@ -2,8 +2,9 @@ package it.prova.pizzacomenavorta.model;
 
 import jakarta.persistence.*;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "pizza")
@@ -21,18 +22,27 @@ public class Pizza {
 	private String ingredienti;
 
 	@Column(name = "datapubblicazione")
-	private Date dataPubblicazione;
+	private LocalDate dataPubblicazione;
 
 	@Column(name = "prezzobase", nullable = false)
-	private Integer prezzoBase;
+	private float prezzoBase;
 
 	@Column(name = "attiva", nullable = false)
 	private Boolean attiva = true;
 
 	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "pizze")
-	private HashSet<Ordine> ordini = new HashSet<>();
+	private Set<Ordine> ordini = new HashSet<>();
 
 	public Pizza() {
+	}
+
+	public Pizza(Long id, String descrizione, String ingredienti, LocalDate dataPubblicazione, float prezzoBase, Boolean attiva) {
+		this.id = id;
+		this.descrizione = descrizione;
+		this.ingredienti = ingredienti;
+		this.dataPubblicazione = dataPubblicazione;
+		this.prezzoBase = prezzoBase;
+		this.attiva = attiva;
 	}
 
 	public Long getId() {
@@ -59,19 +69,19 @@ public class Pizza {
 		this.ingredienti = ingredienti;
 	}
 
-	public Date getDataPubblicazione() {
+	public LocalDate getDataPubblicazione() {
 		return dataPubblicazione;
 	}
 
-	public void setDataPubblicazione(Date dataPubblicazione) {
+	public void setDataPubblicazione(LocalDate dataPubblicazione) {
 		this.dataPubblicazione = dataPubblicazione;
 	}
 
-	public Integer getPrezzoBase() {
+	public float getPrezzoBase() {
 		return prezzoBase;
 	}
 
-	public void setPrezzoBase(Integer prezzoBase) {
+	public void setPrezzoBase(float prezzoBase) {
 		this.prezzoBase = prezzoBase;
 	}
 
@@ -83,7 +93,7 @@ public class Pizza {
 		this.attiva = attiva;
 	}
 
-	public HashSet<Ordine> getOrdini() {
+	public Set<Ordine> getOrdini() {
 		return ordini;
 	}
 

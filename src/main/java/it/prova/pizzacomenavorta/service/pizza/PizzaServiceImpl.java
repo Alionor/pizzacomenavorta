@@ -34,7 +34,7 @@ public class PizzaServiceImpl implements PizzaService {
 
     @Override
     public void inserisciNuovo(Pizza pizzaInstance) {
-
+        pizzaRepository.save(pizzaInstance);
     }
 
     @Override

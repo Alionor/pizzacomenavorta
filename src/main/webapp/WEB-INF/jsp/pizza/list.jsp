@@ -48,12 +48,12 @@
                     <i class='fa fa-chevron-left'></i> Cerca pizze
                 </a>
                 </div>
-                <div class='table-responsive'>
+                <div class='table'>
                     <table class='table table-striped '>
                         <thead>
                         <tr>
-                            <th style="width: 18%">Descrizione</th>
-                            <th style="width: 32%">Ingredienti</th>
+                            <th style="width: 15%">Descrizione</th>
+                            <th style="width: 35%">Ingredienti</th>
                             <th style="width: 5%">Prezzo</th>
                             <th style="width: 15%">Data pubblicazione</th>
                             <th style="width: 8%">Status</th>
@@ -67,7 +67,7 @@
                                 <td>${pizzaItem.prezzoBase }</td>
                                 <td>${pizzaItem.dataPubblicazione }</td>
                                 <td>${pizzaItem.attiva == true ? "Attiva" : "Disattiva" }</td>
-                                <td class="d-flex justify-content-start">
+                                <td class="d-flex justify-content-start ">
                                     <a class="btn  btn-sm btn-outline-secondary me-1" style= "margin-left: 2rem" href="${pageContext.request.contextPath}/pizza/show/${pizzaItem.id}" >Visualizza</a>
                                     <a class="btn  btn-sm btn-outline-primary me-1"
                                        href="${pageContext.request.contextPath}/pizza/edit/${pizzaItem.id}">Modifica</a>
