@@ -7,7 +7,11 @@
 	 	<jsp:include page="./header.jsp" />
 		<!-- Custom styles per le features di bootstrap 'Columns with icons' -->
 	   <link href="${pageContext.request.contextPath}/assets/css/features.css" rel="stylesheet">
-	   
+	<style>
+
+	</style>
+
+
 	   <title>PIZZA COME 'NA VORTA</title>
 	 </head>
 	   <body class="d-flex flex-column h-100">
@@ -41,7 +45,7 @@
 	    
 			
 			<!-- Begin page content -->
-			<main class="flex-shrink-0" style = "background-image: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), url('http://localhost:8080/assets/img/pizza sfondo.png'); width: auto; min-height: 500px; background-size: cover; background-position: center">
+			<main class="flex-shrink-0">
 			  <div class="container">
 			  
 			  	<div class="alert alert-danger alert-dismissible fade show ${errorMessage==null?'d-none':'' }" role="alert">
@@ -53,7 +57,7 @@
 				      <div class="d-flex flex-column container-fluid py-5 ">
 				        <h1 class="display-5 fw-bold" style="color: #802000; align-self: center">PIZZA COME 'NA VORTA</h1>
 				        <h2 class="col-md-8 fs-4" style="color: black; align-self: flex-end; margin-top: 1rem">...dove la tua PIZZA dei SOGNI diventa realtà... </h2>
-				        <a class="btn btn-primary btn-lg" style = "width:fit-content; align-self: self-end; margin-top: 3rem; background-color: #ff4500"  href="#<%--${pageContext.request.contextPath}--%>">Vai agli Ordini</a>
+				        <a class="btn btn-primary btn-lg" style = "width:fit-content; align-self: self-end; margin-top: 3rem; background-color: #ff4500"  href="${pageContext.request.contextPath}/ordine">Vai agli Ordini</a>
 				      </div>
 			    </div>
 			    

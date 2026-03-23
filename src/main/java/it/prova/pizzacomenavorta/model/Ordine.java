@@ -1,6 +1,8 @@
 package it.prova.pizzacomenavorta.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -37,6 +39,14 @@ public class Ordine {
 			private Set<Pizza> pizze = new HashSet<>();
 
 	public Ordine() {
+	}
+
+	public Ordine(Long id, LocalDateTime dataOrdine, Boolean closed, String codice, Float costoTotaleOrdine) {
+		this.id = id;
+		this.dataOrdine = dataOrdine;
+		this.closed = closed;
+		this.codice = codice;
+		this.costoTotaleOrdine = costoTotaleOrdine;
 	}
 
 	public Long getId() {

@@ -56,6 +56,7 @@
                             <th style="width: 18%">Cognome</th>
                             <th style="width: 27%">Indirizzo</th>
                             <th style="width: 8%">Status</th>
+                            <th style="width: 29%">Azioni</th>
                         </tr>
                         </thead>
                         <tbody>

@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 public class PizzaDTO {
 
     private Long id;
-   @NotBlank
+    @NotBlank
     private String descrizione;
     @NotBlank
     private String ingredienti;
@@ -91,7 +91,8 @@ public class PizzaDTO {
                 pizzaModel.getDataPubblicazione(), pizzaModel.getPrezzoBase(), pizzaModel.isAttiva());
 /*        if (includeOrdini)
             result.setOrdini(PizzaDTO.buildPizzaDTOFromModel(pizzaModel.getOrdini()));
-*/        return result;
+*/
+        return result;
     }
 
     public static List<PizzaDTO> createPizzaDTOListFromModelList(List<Pizza> modelListInput) {
@@ -99,5 +100,5 @@ public class PizzaDTO {
             return PizzaDTO.buildPizzaDTOFromModel(pizza);
         }).collect(Collectors.toList());
     }
-    
+
 }

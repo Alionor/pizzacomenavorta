@@ -1,13 +1,22 @@
 package it.prova.pizzacomenavorta.service.ordine;
 
 import it.prova.pizzacomenavorta.model.Ordine;
+import it.prova.pizzacomenavorta.repository.ordine.OrdineRepository;
+import it.prova.pizzacomenavorta.repository.pizza.PizzaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class OrdineServiceImpl implements OrdineService {
+
+    @Autowired
+    private OrdineRepository ordineRepository;
+
     @Override
     public List<Ordine> listAllElements() {
-        return List.of();
+      return (List<Ordine>) ordineRepository.findAll();
     }
 
     @Override
