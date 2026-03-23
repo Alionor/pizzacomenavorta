@@ -8,7 +8,12 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
+
 public interface OrdineRepository extends JpaRepository<Ordine, Long>, PagingAndSortingRepository<Ordine, Long>, JpaSpecificationExecutor<Ordine>, CustomOrdineRepository {
+
+    @Query (value= "SELECT o FROM Ordine o JOIN FETCH o.cliente")
+    public List<Ordine> listOrdiniEager();
 
     @Modifying
     @Query(value = "UPDATE Ordine o SET o.closed = :closed WHERE o.id = :id")

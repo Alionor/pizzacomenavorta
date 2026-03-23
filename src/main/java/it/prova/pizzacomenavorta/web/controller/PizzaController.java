@@ -32,9 +32,7 @@ public class PizzaController {
 
     @GetMapping("/insert")
     public String createPizza(Model model) {
-        PizzaDTO pizzaDto = new PizzaDTO();
-        pizzaDto.setAttiva(true);
-        model.addAttribute("insert_pizza_attr", pizzaDto);
+        model.addAttribute("insert_pizza_attr", new PizzaDTO());
         return "pizza/insert";
     }
 
@@ -43,6 +41,7 @@ public class PizzaController {
         if (result.hasErrors()) {
             return "pizza/insert";
         }
+        pizzaDTO.setAttiva(Boolean.TRUE);
         pizzaService.inserisciNuovo(pizzaDTO.buildPizzaModel());
 
         redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");

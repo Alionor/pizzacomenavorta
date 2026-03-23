@@ -49,6 +49,15 @@ public class Ordine {
 		this.costoTotaleOrdine = costoTotaleOrdine;
 	}
 
+	public Ordine(Long id, LocalDateTime dataOrdine, Boolean closed, String codice, Float costoTotaleOrdine, Cliente cliente) {
+		this.id = id;
+		this.dataOrdine = dataOrdine;
+		this.closed = closed;
+		this.codice = codice;
+		this.costoTotaleOrdine = costoTotaleOrdine;
+		this.cliente = cliente;
+	}
+
 	public Long getId() {
 		return id;
 	}

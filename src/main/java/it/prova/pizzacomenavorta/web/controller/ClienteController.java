@@ -36,19 +36,17 @@ public class ClienteController {
 
     @GetMapping("/insert")
     public String createCliente(Model model) {
-        ClienteDTO clienteDTO = new ClienteDTO();
-        clienteDTO.setAttivo(true);
-        model.addAttribute("insert_cliente_attr", clienteDTO);
+        model.addAttribute("insert_cliente_attr", new ClienteDTO());
         return "cliente/insert";
     }
 
     @PostMapping("/save")
     public String saveCliente(@Valid @ModelAttribute("insert_cliente_attr") ClienteDTO clienteDTO, BindingResult result,
                               RedirectAttributes redirectAttrs, HttpServletRequest request) {
-
         if (result.hasErrors()) {
             return "cliente/insert";
         }
+        clienteDTO.setAttivo(Boolean.TRUE);
         clienteService.inserisciNuovo(clienteDTO.buildClienteModel());
 
         redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");

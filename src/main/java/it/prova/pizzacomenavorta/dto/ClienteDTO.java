@@ -19,7 +19,6 @@ public class ClienteDTO {
     private Boolean attivo;
 
 /*
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "cliente")
     private Set<Ordine> ordini = new HashSet<>(0);
 */
 

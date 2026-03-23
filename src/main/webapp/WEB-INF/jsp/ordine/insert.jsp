@@ -13,8 +13,28 @@
             color: red;
         }
     </style>
-
     <title>Inserisci una nuova pizza</title>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const checkbox = document.querySelectorAll(".pizza-checkbox");
+            const costoTotale = document.getElementById("costoTotaleOrdine");
+
+            function calcolaTotale() {
+                let totale = 0;
+                checkbox.forEach(cb => {
+                    if (cb.checked) {
+                        totale += parseFloat(cb.dataset.prezzo);
+                    }
+                });
+                costoTotale.value = totale.toString();
+            }
+
+            checkbox.forEach(cb => cb.addEventListener("change", calcolaTotale));
+        });
+    </script>
+
 </head>
 <body class="d-flex flex-column h-100">
 
@@ -39,85 +59,110 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
 
-            <div class="row justify-content-center p-4">
-                <div class="col-md-8 col-lg-9">
-                    <div class='card shadow-sm'>
-                        <div class='card-header' style="background-color: navajowhite">
-                            <h5 style="padding: 1rem; margin-left: 1rem;">Inserisci una nuova pizza</h5>
-                        </div>
-                        <div class='card-body p-4' style="background-color: floralwhite">
+        <div class="row justify-content-center p-4">
+            <div class="col-md-8 col-lg-9">
+                <div class='card shadow-sm'>
+                    <div class='card-header' style="background-color: navajowhite">
+                        <h5 style="padding: 1rem; margin-left: 1rem;">Inserisci nuovo ordine</h5>
+                    </div>
+                    <div class='card-body p-4' style="background-color: floralwhite">
 
-                            <form:form modelAttribute="insert_pizza_attr" method="post" action="save"
-                                       novalidate="novalidate" class="row g-3" style="gap:1rem">
+                        <form:form modelAttribute="insert_ordine_attr" method="post" action="save"
+                                   novalidate="novalidate" class="row g-3" >
 
-                                <div class="col-md-10">
-                                    <label for="descrizione" class="form-label">Descrizione <span class="text-danger">*</span></label>
-                                    <spring:bind path="descrizione">
-                                        <input type="text" name="descrizione" id="descrizione"
-                                               class="form-control ${status.error ? 'is-invalid' : ''}"
-                                               placeholder="Inserire la descrizione" value="${insert_pizza_attr.descrizione }"
-                                               required>
-                                    </spring:bind>
-                                    <form:errors path="descrizione" cssClass="error_field"/>
-                                </div>
-
-                                <div class="col-md-10">
-                                    <label for="ingredienti" class="form-label">Ingredienti <span
-                                            class="text-danger">*</span></label>
-                                    <spring:bind path="ingredienti">
-                                        <input type="text" name="ingredienti" id="ingredienti"
-                                               class="form-control ${status.error ? 'is-invalid' : ''}"
-                                               placeholder="Inserire gli ingredienti" value="${insert_pizza_attr.ingredienti }"
-                                               required>
-                                    </spring:bind>
-                                    <form:errors path="ingredienti" cssClass="error_field"/>
-                                </div>
-
-                                    <fmt:formatDate pattern="yyyy-MM-dd" value="${insert_pizza_attr.dataPubblicazione}" var="parsedDate"/>
-                                    <div class="col-md-4">
-                                        <label for="dataPubblicazione" class="form-label">Data di pubblicazione <span
-                                                class="text-danger"></span></label>
-                                        <spring:bind path="dataPubblicazione">
-                                            <input class="form-control ${status.error ? 'is-invalid' : ''}" id="dataPubblicazione"
-                                                   type="date" placeholder="dd/MM/yy"
-                                                   title="formato : gg/mm/aaaa" name="dataPubblicazione"
-                                                   value="${parsedDate}">
-                                        </spring:bind>
-                                        <form:errors path="dataPubblicazione" cssClass="error_field"/>
-                                    </div>
-
-                                <div class="col-md-4" style = "margin-left: 2rem">
-                                    <label for="prezzoBase" class="form-label">Prezzo base <span
-                                            class="text-danger">*</span></label>
-                                    <spring:bind path="prezzoBase">
-                                        <input type="number" class="form-control ${status.error ? 'is-invalid' : ''}"
-                                               name="prezzoBase" id="prezzoBase" placeholder="Inserire il prezzo base"
-                                               value="${insert_pizza_attr.prezzoBase }">
-                                    </spring:bind>
-                                    <form:errors path="prezzoBase" cssClass="error_field"/>
-                                </div>
-
-
-                                <h6 class="col-md-10">I campi con <span class="text-danger">*</span> sono obbligatori
+                            <div class="col g-3">
+                                <h6 class="col-md-12">I campi con <span class="text-danger">*</span> sono obbligatori
                                 </h6>
-
-                                <div class="col-12">
-                                    <button type="submit" name="submit" value="submit" id="submit"
-                                            class="btn btn-primary" style="background-color: #ff4500">Conferma
-                                    </button>
+                                <div class="col-md-10" style="margin: 2rem 0">
+                                    <label for="codice" class="form-label">Codice<span
+                                            class="text-danger">*</span></label>
+                                    <spring:bind path="codice">
+                                        <input type="text" name="codice" id="codice"
+                                               class="form-control ${status.error ? 'is-invalid' : ''}"
+                                               placeholder="Inserire il codice" value="${insert_ordine_attr.codice }"
+                                               required>
+                                    </spring:bind>
+                                    <form:errors path="codice" cssClass="error_field"/>
                                 </div>
 
-                            </form:form>
+                                <fmt:parseDate value="${insert_ordine_attr.dataOrdine}" pattern="yyyy-MM-dd'T'HH:mm"
+                                               var="localDateToBeParsed" type="both"/>
+                                <fmt:formatDate pattern="yyyy-MM-dd'T'HH:mm" value="${localDateToBeParsed}" var="parsedDate"/>
+                                <div class="col-md-10" style="margin-bottom:2rem">
+                                    <label for="dataOrdine" class="form-label">Data e ora ordine<span
+                                            class="text-danger">*</span></label>
+                                    <spring:bind path="dataOrdine">
+                                        <input class="form-control ${status.error ? 'is-invalid' : ''}" id="dataOrdine"
+                                               type="datetime-local" placeholder="dd/MM/yy"
+                                               title="formato : gg/mm/aaaa" name="dataOrdine"
+                                               value="${parsedDate}">
+                                    </spring:bind>
+                                    <form:errors path="dataOrdine" cssClass="error_field"/>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label for="cliente.id" class="form-label">Cliente<span
+                                            class="text-danger">*</span></label>
+                                    <spring:bind path="cliente.id">
+                                    <select class="form-select" id="cliente" name="cliente.id">
+                                        <option value="" selected> - Selezionare -</option>
+                                        <c:forEach items="${cliente_list_attr }" var="clienteItem">
+                                           <option value="${clienteItem.id}"
+                                               ${insert_ordine_attr.cliente != null && insert_ordine_attr.cliente.id == clienteItem.id ? 'selected' : ''}>${clienteItem.nome } ${clienteItem.cognome }</option>
+                                        </c:forEach>
+                                    </select>
+                                    </spring:bind>
+                                </div>
+                            </div>
+
+                            <div class="col-md-8" style="margin-left: 2rem" >
+                                <div class="col-md-10" style="margin-bottom:2rem">
+                                <label class="form-label">Seleziona pizze<span
+                                        class="text-danger">*</span></label>
+                                <c:forEach items="${pizza_list_attr}" var="pizzaItem">
+                                    <div class="form-check" style="margin-bottom: 1rem">
+                                        <input class="form-check-input pizza-checkbox"
+                                               type="checkbox"
+                                               name="pizzeId"
+                                               value="${pizzaItem.id}"
+                                        data-prezzo="${pizzaItem.prezzoBase}">
+                                        <label class="form-check-label">
+                                            <strong>${pizzaItem.descrizione}:</strong> &euro; ${pizzaItem.prezzoBase}
+                                                <br>${pizzaItem.ingredienti}
+                                        </label>
+                                    </div>
+                                </c:forEach>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="costoTotaleOrdine" class="form-label">Costo totale dell'ordine</label>
+                                    <spring:bind path="costoTotaleOrdine">
+                                        <input type="number" class="form-control ${status.error ? 'is-invalid' : ''}"
+                                               name="costoTotaleOrdine" id="costoTotaleOrdine"
+                                               value="${insert_ordine_attr.costoTotaleOrdine }">
+                                    </spring:bind>
+                                    <form:errors path="costoTotaleOrdine" cssClass="error_field"/>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex flex-row justify-content-end">
+                                <button type="submit" name="submit" value="submit" id="submit"
+                                        class="btn btn-primary" style="background-color: #ff4500">Conferma
+                                </button>
+                            </div>
+
+                        </form:form>
 
 
-                            <!-- end card-body -->
-                        </div>
+                        <!-- end card-body -->
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
 
 
-        <!-- end container -->
+    <!-- end container -->
     </div>
 
 </main>

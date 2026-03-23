@@ -86,7 +86,7 @@
                                         <form:errors path="dataPubblicazione" cssClass="error_field"/>
                                     </div>
 
-                                <div class="col-md-4" style = "margin-left: 2rem">
+                                <div class="col-md-4">
                                     <label for="prezzoBase" class="form-label">Prezzo base <span
                                             class="text-danger">*</span></label>
                                     <spring:bind path="prezzoBase">

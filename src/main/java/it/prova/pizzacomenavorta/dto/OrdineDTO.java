@@ -23,15 +23,16 @@ public class OrdineDTO {
     private String codice;
     @DecimalMin("0.0")
     private Float costoTotaleOrdine;
-    private Cliente cliente;
-    private Set<Pizza> pizze = new HashSet<>();
+    private ClienteDTO cliente;
+    private Set<PizzaDTO> pizze = new HashSet<>();
 
-    public OrdineDTO(Long id, LocalDateTime dataOrdine, Boolean closed, String codice, Float costoTotaleOrdine) {
+    public OrdineDTO(Long id, LocalDateTime dataOrdine, Boolean closed, String codice, Float costoTotaleOrdine, ClienteDTO cliente) {
         this.id = id;
         this.dataOrdine = dataOrdine;
         this.closed = closed;
         this.codice = codice;
         this.costoTotaleOrdine = costoTotaleOrdine;
+        this.cliente = cliente;
     }
 
     public OrdineDTO() {
@@ -53,7 +54,7 @@ public class OrdineDTO {
         this.dataOrdine = dataOrdine;
     }
 
-    public Boolean isClosed() {
+    public Boolean getClosed() {
         return closed;
     }
 
@@ -77,29 +78,29 @@ public class OrdineDTO {
         this.costoTotaleOrdine = costoTotaleOrdine;
     }
 
-    public Cliente getCliente() {
+    public ClienteDTO getCliente() {
         return cliente;
     }
 
-    public void setCliente(Cliente cliente) {
+    public void setCliente(ClienteDTO cliente) {
         this.cliente = cliente;
     }
 
-    public Set<Pizza> getPizze() {
+    public Set<PizzaDTO> getPizze() {
         return pizze;
     }
 
-    public void setPizze(Set<Pizza> pizze) {
+    public void setPizze(Set<PizzaDTO> pizze) {
         this.pizze = pizze;
     }
 
     public Ordine buildOrdineModel() {
-        return new Ordine(this.id, this.dataOrdine, this.closed, this.codice, this.costoTotaleOrdine);
+        return new Ordine(this.id, this.dataOrdine, this.closed, this.codice, this.costoTotaleOrdine, this.cliente.buildClienteModel());
     }
 
     public static OrdineDTO buildOrdineDTOFromModel(Ordine ordineModel) {
         OrdineDTO result = new OrdineDTO(ordineModel.getId(), ordineModel.getDataOrdine(), ordineModel.isClosed(),
-                ordineModel.getCodice(), ordineModel.getCostoTotaleOrdine());
+                ordineModel.getCodice(), ordineModel.getCostoTotaleOrdine(), ClienteDTO.buildClienteDTOFromModel(ordineModel.getCliente()));
         return result;
     }
 

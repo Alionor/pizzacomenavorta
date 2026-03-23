@@ -96,9 +96,8 @@ public class PizzaDTO {
     }
 
     public static List<PizzaDTO> createPizzaDTOListFromModelList(List<Pizza> modelListInput) {
-        return modelListInput.stream().map(pizza -> {
-            return PizzaDTO.buildPizzaDTOFromModel(pizza);
-        }).collect(Collectors.toList());
+        return modelListInput.stream().map(pizza -> PizzaDTO.buildPizzaDTOFromModel(pizza))
+                .collect(Collectors.toList());
     }
 
 }

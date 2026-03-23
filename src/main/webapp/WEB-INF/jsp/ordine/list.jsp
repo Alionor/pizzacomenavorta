@@ -66,14 +66,14 @@
                                 <td>${ordineItem.codice }</td>
                                 <td>${ordineItem.dataOrdine}</td>
                                 <td>${ordineItem.costoTotaleOrdine }</td>
-                                <td>${ordineItem.cliente }</td>
-                                <td>${ordineItem.closed == true ? "Chiuso" : "Aperto" }</td>
+                                <td>${ordineItem.cliente.nome } ${ordineItem.cliente.cognome }</td>
+                                <td>${ordineItem.closed ? "Chiuso" : "Aperto" }</td>
                                 <td class="d-flex justify-content-start ">
                                     <a class="btn  btn-sm btn-outline-secondary me-1" style= "margin-left: 2rem" href="${pageContext.request.contextPath}/ordine/show/${ordineItem.id}" >Visualizza</a>
                                     <a class="btn  btn-sm btn-outline-primary me-1"
                                        href="${pageContext.request.contextPath}/ordine/edit/${ordineItem.id}">Modifica</a>
                                     <form action="${pageContext.request.contextPath}/ordine/delete/${ordineItem.id}" method="post" style="display:inline;">
-                                        <button type="submit" class="btn btn-outline-danger btn-sm">${ordineItem.attiva == false ? "Apri" : "Chiudi" }</button>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">${ordineItem.closed == false ? "Apri" : "Chiudi" }</button>
                                     </form>
                                 </td>
                             </tr>
