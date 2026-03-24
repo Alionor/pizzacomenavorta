@@ -1,5 +1,6 @@
 package it.prova.pizzacomenavorta.service.ordine;
 
+import it.prova.pizzacomenavorta.dto.ClienteConCountDTO;
 import it.prova.pizzacomenavorta.dto.StatisticheDTO;
 import it.prova.pizzacomenavorta.model.Ordine;
 
@@ -30,5 +31,7 @@ public interface OrdineService {
     public List<Ordine> findByExample(Ordine example);
 
     public StatisticheDTO getStatistiche(LocalDateTime dataInizio, LocalDateTime dataFine);
+
+    public List<ClienteConCountDTO> contaOrdiniCliente();
 
 }

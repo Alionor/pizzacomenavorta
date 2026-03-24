@@ -35,6 +35,7 @@ public class OrdineDTO {
         this.costoTotaleOrdine = costoTotaleOrdine;
         this.cliente = cliente;
     }
+
     public OrdineDTO(Long id, LocalDateTime dataOrdine, Boolean closed, String codice, Float costoTotaleOrdine, ClienteDTO cliente, Set<PizzaDTO> pizze) {
         this.id = id;
         this.dataOrdine = dataOrdine;
@@ -145,7 +146,7 @@ public class OrdineDTO {
     }
 
     public static List<OrdineDTO> createOrdineDTOListFromModelList(List<Ordine> modelListInput) {
-        return modelListInput.stream().map(ordine ->  buildOrdineDTOFromModel(ordine)
+        return modelListInput.stream().map(ordine -> buildOrdineDTOFromModel(ordine)
         ).collect(Collectors.toList());
     }
 

@@ -1,5 +1,6 @@
 package it.prova.pizzacomenavorta.service.ordine;
 
+import it.prova.pizzacomenavorta.dto.ClienteConCountDTO;
 import it.prova.pizzacomenavorta.dto.StatisticheDTO;
 import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.model.Ordine;
@@ -124,6 +125,11 @@ public class OrdineServiceImpl implements OrdineService {
         stat.setClientiVirtuosi(calcolaClientiVirtuosi(dataInizio, dataFine));
         return stat;
     }
+
+    public List<ClienteConCountDTO> contaOrdiniCliente() {
+        return ordineRepository.listClientsWithOrdersNumber();
+    }
+
 
 
 }

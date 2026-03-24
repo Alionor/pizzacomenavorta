@@ -1,9 +1,6 @@
 package it.prova.pizzacomenavorta.web.controller;
 
-import it.prova.pizzacomenavorta.dto.ClienteDTO;
-import it.prova.pizzacomenavorta.dto.OrdineDTO;
-import it.prova.pizzacomenavorta.dto.PizzaDTO;
-import it.prova.pizzacomenavorta.dto.StatisticheDTO;
+import it.prova.pizzacomenavorta.dto.*;
 import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.model.Ordine;
 import it.prova.pizzacomenavorta.model.Pizza;
@@ -52,7 +49,10 @@ public class OrdineController {
 
     @GetMapping("/insert")
     public String createOrdine(Model model) {
-        populateReferenceData(model);
+        List<Pizza> pizze = pizzaService.listAllElements();
+        List<ClienteConCountDTO> clienti = ordineService.contaOrdiniCliente();
+        model.addAttribute("pizza_list_attr", PizzaDTO.createPizzaDTOListFromModelList(pizze));
+        model.addAttribute("cliente_list_attr", clienti);
         model.addAttribute("insert_ordine_attr", new OrdineDTO());
         return "ordine/insert";
     }

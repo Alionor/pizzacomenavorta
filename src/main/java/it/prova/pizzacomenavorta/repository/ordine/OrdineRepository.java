@@ -1,10 +1,8 @@
 package it.prova.pizzacomenavorta.repository.ordine;
 
+import it.prova.pizzacomenavorta.dto.ClienteConCountDTO;
 import it.prova.pizzacomenavorta.model.Ordine;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
 
@@ -30,4 +28,6 @@ public interface OrdineRepository extends JpaRepository<Ordine, Long>, PagingAnd
     @Query (value="SELECT o FROM Ordine o JOIN FETCH o.cliente JOIN FETCH o.pizze WHERE o.dataOrdine BETWEEN :dataInizio AND :dataFine")
     public List<Ordine> getOrdersByRangeOfDates(@Param("dataInizio") LocalDateTime dataInizio, @Param("dataFine")LocalDateTime dataFine);
 
+    @NativeQuery(value= "SELECT c.id, c.nome, c.cognome, COUNT(o.id) FROM cliente c JOIN ordine o ON c.id = o.cliente_id GROUP BY c.id;")
+    public List<ClienteConCountDTO> listClientsWithOrdersNumber();
 }
