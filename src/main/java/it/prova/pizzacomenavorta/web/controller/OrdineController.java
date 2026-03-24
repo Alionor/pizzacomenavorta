@@ -16,13 +16,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/ordine")
@@ -38,7 +38,7 @@ public class OrdineController {
 
     @GetMapping
     public String listAllOrdiniEager(Model model) {
-        List<Ordine> ordini = ordineService.listAllElementsEager();
+        List<Ordine> ordini = ordineService.listAllElementsEagerCliente();
         model.addAttribute("ordine_list_attribute",
                 OrdineDTO.createOrdineDTOListFromModelList(ordini));
         return "ordine/list";
@@ -46,21 +46,26 @@ public class OrdineController {
 
     @GetMapping("/insert")
     public String createOrdine(Model model) {
-        List<Cliente> clienti = clienteService.listAllElements();
-        List<Pizza> pizze = pizzaService.listAllElements();
-        model.addAttribute("pizza_list_attr", PizzaDTO.createPizzaDTOListFromModelList(pizze));
-        model.addAttribute("cliente_list_attr", ClienteDTO.createClienteDTOListFromModelList(clienti));
+        populateReferenceData(model);
         model.addAttribute("insert_ordine_attr", new OrdineDTO());
         return "ordine/insert";
     }
 
     @PostMapping("/save")
-    public String saveOrdine(@Valid @ModelAttribute("insert_ordine_attr") OrdineDTO ordineDTO, BindingResult result, RedirectAttributes redirectAttrs, HttpServletRequest request) {
+    public String saveOrdine(@Valid @ModelAttribute("insert_ordine_attr") OrdineDTO ordineDTO, BindingResult result,
+                             RedirectAttributes redirectAttrs, HttpServletRequest request, Model model) {
         if (result.hasErrors()) {
+            populateReferenceData(model);
             return "ordine/insert";
         }
-        ordineDTO.setClosed(Boolean.FALSE);
-        ordineService.inserisciNuovo(ordineDTO.buildOrdineModel());
+        Set<Pizza> pizzeDaSalvare = new HashSet<>();
+        Ordine ordine = ordineDTO.buildOrdineModel();
+        if (ordineDTO.getPizzeId() != null && ordineDTO.getPizzeId().size() != 0) {
+            pizzeDaSalvare = ordineDTO.getPizzeId().stream().map(id -> pizzaService.caricaSingoloElemento(id))
+                    .collect(Collectors.toSet());
+        }
+        ordine.setPizze(pizzeDaSalvare);
+        ordineService.inserisciNuovo(ordine);
 
         redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");
         return "redirect:/ordine";
@@ -87,6 +92,61 @@ public class OrdineController {
         model.addAttribute("ordine_list_attribute", OrdineDTO.createOrdineDTOListFromModelList(ordini));
         return "ordine/list";
     }
+
+    @PostMapping("/delete/{idOrdine}")
+    public String closeOrder(@PathVariable Long idOrdine, Model model) throws Exception {
+        try {
+            Ordine ordineDaChiudere = ordineService.caricaSingoloElemento(idOrdine);
+            ordineService.close(!ordineDaChiudere.isClosed(), ordineDaChiudere.getId());
+        } catch (RuntimeException e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            throw new RuntimeException();
+        }
+        return "redirect:/ordine";
+    }
+
+    @GetMapping("/edit/{idOrdine}")
+    public String editOrdine(@PathVariable(required = true) Long idOrdine, Model model) {
+        populateReferenceData(model);
+        model.addAttribute("insert_ordine_attr",
+                OrdineDTO.buildOrdineDTOFromModel(ordineService.getOrdineEager(idOrdine)));
+        return "ordine/edit";
+    }
+
+    @PostMapping("/update")
+    public String updateOrdine(@Valid @ModelAttribute("insert_ordine_attr") OrdineDTO ordineDTO, BindingResult result,
+                                RedirectAttributes redirectAttrs, HttpServletRequest request, Model model) {
+        if (result.hasErrors()) {
+            populateReferenceData(model);
+            return "ordine/edit";
+        }
+        Set<Pizza> pizzeDaSalvare = new HashSet<>();
+        Ordine ordine = ordineDTO.buildOrdineModel();
+        if (ordineDTO.getPizzeId() != null && ordineDTO.getPizzeId().size() != 0) {
+            pizzeDaSalvare = ordineDTO.getPizzeId().stream().map(id -> pizzaService.caricaSingoloElemento(id))
+                    .collect(Collectors.toSet());
+        }
+        ordine.setPizze(pizzeDaSalvare);
+        ordineService.aggiorna(ordine);
+
+        redirectAttrs.addFlashAttribute("successMessage", "Operazione eseguita correttamente");
+        return "redirect:/ordine";
+    }
+
+    private void populateReferenceData(Model model) {
+        List<Cliente> clienti = clienteService.listAllElements();
+        List<Pizza> pizze = pizzaService.listAllElements();
+        model.addAttribute("pizza_list_attr", PizzaDTO.createPizzaDTOListFromModelList(pizze));
+        model.addAttribute("cliente_list_attr", ClienteDTO.createClienteDTOListFromModelList(clienti));
+    }
+
+    @GetMapping("/show/{idOrdine}")
+    public String showPizza(@PathVariable(required = true) Long idOrdine, Model model) {
+        model.addAttribute("show_ordine_attr",
+               OrdineDTO.buildOrdineDTOFromModel(ordineService.getOrdineEager(idOrdine)));
+        return "ordine/show";
+    }
+
 
 
 

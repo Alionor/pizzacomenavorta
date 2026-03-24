@@ -28,7 +28,8 @@
                         totale += parseFloat(cb.dataset.prezzo);
                     }
                 });
-                costoTotale.value = totale.toString();
+                totale = totale * 1.15;
+                costoTotale.value = totale.toFixed(2);
             }
 
             checkbox.forEach(cb => cb.addEventListener("change", calcolaTotale));
@@ -47,7 +48,7 @@
     <div class="container">
 
         <%-- se l'attributo in request ha errori --%>
-        <spring:hasBindErrors name="insert_pizza_attr">
+        <spring:hasBindErrors name="insert_ordine_attr">
             <%-- alert errori --%>
             <div class="alert alert-danger " role="alert">
                 Attenzione! Sono presenti errori di validazione

@@ -8,7 +8,11 @@ public interface OrdineService {
 
     public List<Ordine> listAllElements();
 
+    public List<Ordine> listAllElementsEagerCliente();
+
     public List<Ordine> listAllElementsEager();
+
+    public Ordine getOrdineEager(Long idOrdine);
 
     public Ordine caricaSingoloElemento(Long id);
 

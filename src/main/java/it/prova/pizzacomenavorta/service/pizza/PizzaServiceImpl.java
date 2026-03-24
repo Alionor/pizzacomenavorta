@@ -28,11 +28,13 @@ public class PizzaServiceImpl implements PizzaService {
     }
 
     @Override
+    @Transactional
     public void aggiorna(Pizza pizzaInstance) {
         pizzaRepository.save(pizzaInstance);
     }
 
     @Override
+    @Transactional
     public void inserisciNuovo(Pizza pizzaInstance) {
         pizzaRepository.save(pizzaInstance);
     }
@@ -44,6 +46,7 @@ public class PizzaServiceImpl implements PizzaService {
     }
 
     @Override
+    @Transactional
     public List<Pizza> findByExample(Pizza example) {
         return pizzaRepository.findByExample(example);
     }

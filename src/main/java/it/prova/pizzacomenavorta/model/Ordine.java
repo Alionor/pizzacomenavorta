@@ -110,7 +110,7 @@ public class Ordine {
 		return pizze;
 	}
 
-	public void setPizze(HashSet<Pizza> pizze) {
+	public void setPizze(Set<Pizza> pizze) {
 		this.pizze = pizze;
 	}
 

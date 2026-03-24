@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class OrdineDTO {
 
     private Long id;
-    @DateTimeFormat(pattern = "yyyy-MM-dd'T'hh:mm")
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime dataOrdine;
     private Boolean closed;
     @NotBlank
@@ -25,6 +25,7 @@ public class OrdineDTO {
     private Float costoTotaleOrdine;
     private ClienteDTO cliente;
     private Set<PizzaDTO> pizze = new HashSet<>();
+    private Set<Long> pizzeId = new HashSet<>();
 
     public OrdineDTO(Long id, LocalDateTime dataOrdine, Boolean closed, String codice, Float costoTotaleOrdine, ClienteDTO cliente) {
         this.id = id;
@@ -33,6 +34,15 @@ public class OrdineDTO {
         this.codice = codice;
         this.costoTotaleOrdine = costoTotaleOrdine;
         this.cliente = cliente;
+    }
+    public OrdineDTO(Long id, LocalDateTime dataOrdine, Boolean closed, String codice, Float costoTotaleOrdine, ClienteDTO cliente, Set<PizzaDTO> pizze) {
+        this.id = id;
+        this.dataOrdine = dataOrdine;
+        this.closed = closed;
+        this.codice = codice;
+        this.costoTotaleOrdine = costoTotaleOrdine;
+        this.cliente = cliente;
+        this.pizze = pizze;
     }
 
     public OrdineDTO() {
@@ -94,13 +104,43 @@ public class OrdineDTO {
         this.pizze = pizze;
     }
 
+    public Set<Long> getPizzeId() {
+        return pizzeId;
+    }
+
+    public void setPizzeId(Set<Long> pizzeId) {
+        this.pizzeId = pizzeId;
+    }
+
     public Ordine buildOrdineModel() {
-        return new Ordine(this.id, this.dataOrdine, this.closed, this.codice, this.costoTotaleOrdine, this.cliente.buildClienteModel());
+        Ordine result = new Ordine(this.id, this.dataOrdine, this.closed, this.codice, this.costoTotaleOrdine,
+                this.cliente != null ? this.cliente.buildClienteModel() : null);
+        if (this.pizzeId != null && !this.pizzeId.isEmpty()) {
+            result.setPizze(this.pizzeId.stream().map(id -> {
+                Pizza pizza = new Pizza();
+                pizza.setId(id);
+                return pizza;
+            }).collect(Collectors.toSet()));
+        }
+        return result;
     }
 
     public static OrdineDTO buildOrdineDTOFromModel(Ordine ordineModel) {
         OrdineDTO result = new OrdineDTO(ordineModel.getId(), ordineModel.getDataOrdine(), ordineModel.isClosed(),
                 ordineModel.getCodice(), ordineModel.getCostoTotaleOrdine(), ClienteDTO.buildClienteDTOFromModel(ordineModel.getCliente()));
+        if (ordineModel.getPizze() != null && !ordineModel.getPizze().isEmpty()) {
+            Set<PizzaDTO> pizzeDTO = ordineModel.getPizze().stream()
+                    .map(pizza -> PizzaDTO.buildPizzaDTOFromModel(pizza))
+                    .collect(Collectors.toSet());
+
+            result.setPizze(pizzeDTO);
+
+            Set<Long> pizzeId = ordineModel.getPizze().stream()
+                    .map(pizza -> pizza.getId())
+                    .collect(Collectors.toSet());
+
+            result.setPizzeId(pizzeId);
+        }
         return result;
     }
 

@@ -28,7 +28,8 @@
                         totale += parseFloat(cb.dataset.prezzo);
                     }
                 });
-                costoTotale.value = totale.toString();
+                totale = totale * 1.15;
+                costoTotale.value = totale.toFixed(2);
             }
 
             checkbox.forEach(cb => cb.addEventListener("change", calcolaTotale));
@@ -47,7 +48,7 @@
     <div class="container">
 
         <%-- se l'attributo in request ha errori --%>
-        <spring:hasBindErrors name="insert_pizza_attr">
+        <spring:hasBindErrors name="insert_ordine_attr">
             <%-- alert errori --%>
             <div class="alert alert-danger " role="alert">
                 Attenzione! Sono presenti errori di validazione
@@ -63,11 +64,11 @@
             <div class="col-md-8 col-lg-9">
                 <div class='card shadow-sm'>
                     <div class='card-header' style="background-color: navajowhite">
-                        <h5 style="padding: 1rem; margin-left: 1rem;">Inserisci nuovo ordine</h5>
+                        <h5 style="padding: 1rem; margin-left: 1rem;">Modifica ordine</h5>
                     </div>
                     <div class='card-body p-4' style="background-color: floralwhite">
 
-                        <form:form modelAttribute="insert_ordine_attr" method="post" action="save"
+                        <form:form modelAttribute="insert_ordine_attr" method="post" action="${pageContext.request.contextPath}/ordine/update"
                                    novalidate="novalidate" class="row g-3" >
 
                             <div class="col g-3">
@@ -125,7 +126,8 @@
                                                type="checkbox"
                                                name="pizzeId"
                                                value="${pizzaItem.id}"
-                                        data-prezzo="${pizzaItem.prezzoBase}">
+                                        data-prezzo="${pizzaItem.prezzoBase}"
+                                            ${insert_ordine_attr.pizzeId != null && insert_ordine_attr.pizzeId.contains(pizzaItem.id) ? 'checked' : ''}>
                                         <label class="form-check-label">
                                             <strong>${pizzaItem.descrizione}:</strong> &euro; ${pizzaItem.prezzoBase}
                                                 <br>${pizzaItem.ingredienti}

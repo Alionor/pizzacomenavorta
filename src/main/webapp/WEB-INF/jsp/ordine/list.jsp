@@ -36,7 +36,7 @@
             <div class='card-header d-flex flex-row justify-content-between' style="background-color: navajowhite">
                 <h5>Lista Ordini</h5>
                 <a class="btn  btn-sm" style="background-color: #ff8011"
-                   href="${pageContext.request.contextPath}/ordine${ordineItem.id}">Lista completa</a>
+                   href="${pageContext.request.contextPath}/ordine">Lista completa</a>
             </div>
             <div class='card-body p-4' style="background-color: floralwhite">
 
@@ -73,7 +73,7 @@
                                     <a class="btn  btn-sm btn-outline-primary me-1"
                                        href="${pageContext.request.contextPath}/ordine/edit/${ordineItem.id}">Modifica</a>
                                     <form action="${pageContext.request.contextPath}/ordine/delete/${ordineItem.id}" method="post" style="display:inline;">
-                                        <button type="submit" class="btn btn-outline-danger btn-sm">${ordineItem.closed == false ? "Apri" : "Chiudi" }</button>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">${ordineItem.closed == false ? "Chiudi" : "Apri" }</button>
                                     </form>
                                 </td>
                             </tr>
