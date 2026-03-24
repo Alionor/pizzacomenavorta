@@ -1,7 +1,10 @@
 package it.prova.pizzacomenavorta.service.ordine;
 
+import it.prova.pizzacomenavorta.dto.StatisticheDTO;
 import it.prova.pizzacomenavorta.model.Ordine;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface OrdineService {
@@ -25,5 +28,7 @@ public interface OrdineService {
     public void close(boolean isClosed, Long idOrdineToClose);
 
     public List<Ordine> findByExample(Ordine example);
+
+    public StatisticheDTO getStatistiche(LocalDateTime dataInizio, LocalDateTime dataFine);
 
 }

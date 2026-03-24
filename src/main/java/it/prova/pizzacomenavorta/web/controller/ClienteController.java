@@ -71,7 +71,7 @@ public class ClienteController {
     public String disableCliente(@PathVariable Long idCliente, Model model) throws Exception {
         try {
             Cliente clienteDaDisattivare = clienteService.caricaSingoloElemento(idCliente);
-            clienteService.disattiva(!clienteDaDisattivare.isAttivo(), clienteDaDisattivare.getId());
+            clienteService.disattiva(!clienteDaDisattivare.getAttivo(), clienteDaDisattivare.getId());
         } catch (RuntimeException e) {
             model.addAttribute("errorMessage", e.getMessage());
             throw new RuntimeException();

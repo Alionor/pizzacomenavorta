@@ -25,7 +25,7 @@ public class CustomClienteRepositoryImpl implements CustomClienteRepository {
         if (StringUtils.isNotEmpty(example.getNome())) queryBuilder.append(" and c.nome like :nome");
         if (StringUtils.isNotEmpty(example.getCognome())) queryBuilder.append(" and c.cognome like :cognome");
         if (StringUtils.isNotEmpty(example.getIndirizzo())) queryBuilder.append(" and c.indirizzo like :indirizzo");
-        if (example.isAttivo() != null) queryBuilder.append(" and c.attivo = :attivo");
+        if (example.getAttivo() != null) queryBuilder.append(" and c.attivo = :attivo");
         if (example.getOrdini() != null && !example.getOrdini().isEmpty()) {
             queryBuilder.append(" and o.id in :ordiniId");
         }
@@ -37,7 +37,7 @@ public class CustomClienteRepositoryImpl implements CustomClienteRepository {
             query.setParameter("cognome", "%" + example.getCognome() + "%");
         if (StringUtils.isNotEmpty(example.getIndirizzo()))
             query.setParameter("indirizzo", "%" + example.getIndirizzo() + "%");
-        if (example.isAttivo() != null) query.setParameter("attivo", example.isAttivo());
+        if (example.getAttivo() != null) query.setParameter("attivo", example.getAttivo());
         if (example.getOrdini() != null && !example.getOrdini().isEmpty()) {
             List<Long> ordiniId = example.getOrdini().stream()
                     .filter(o -> o.getId() != null)

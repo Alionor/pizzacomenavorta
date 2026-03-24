@@ -3,6 +3,7 @@ package it.prova.pizzacomenavorta.web.controller;
 import it.prova.pizzacomenavorta.dto.ClienteDTO;
 import it.prova.pizzacomenavorta.dto.OrdineDTO;
 import it.prova.pizzacomenavorta.dto.PizzaDTO;
+import it.prova.pizzacomenavorta.dto.StatisticheDTO;
 import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.model.Ordine;
 import it.prova.pizzacomenavorta.model.Pizza;
@@ -12,6 +13,7 @@ import it.prova.pizzacomenavorta.service.pizza.PizzaService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
@@ -19,6 +21,10 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.text.DateFormat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -145,6 +151,18 @@ public class OrdineController {
         model.addAttribute("show_ordine_attr",
                OrdineDTO.buildOrdineDTOFromModel(ordineService.getOrdineEager(idOrdine)));
         return "ordine/show";
+    }
+
+    @GetMapping("/statistiche")
+    public String showStatistiche(@RequestParam(value = "dataInizio", required = false) LocalDate dataInizio,
+                                  @RequestParam(value = "dataFine", required = false) LocalDate dataFine,
+                                  Model model) {
+        LocalDateTime dateTimeInizio = dataInizio != null ? dataInizio.atStartOfDay() : null;
+        LocalDateTime dateTimeFine = dataFine != null ? dataFine.atTime(LocalTime.MAX) : null;
+        model.addAttribute("show_statistiche_attr",
+                ordineService.getStatistiche(dateTimeInizio, dateTimeFine));
+        System.out.println( ordineService.getStatistiche(dateTimeInizio, dateTimeFine));
+        return "ordine/statistiche";
     }
 
 

@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface OrdineRepository extends JpaRepository<Ordine, Long>, PagingAndSortingRepository<Ordine, Long>, JpaSpecificationExecutor<Ordine>, CustomOrdineRepository {
@@ -24,5 +26,8 @@ public interface OrdineRepository extends JpaRepository<Ordine, Long>, PagingAnd
     @Modifying
     @Query(value = "UPDATE Ordine o SET o.closed = :closed WHERE o.id = :id")
     public void disableOrdine(@Param("closed")boolean isClosed, @Param("id") Long idOrdine);
+
+    @Query (value="SELECT o FROM Ordine o JOIN FETCH o.cliente JOIN FETCH o.pizze WHERE o.dataOrdine BETWEEN :dataInizio AND :dataFine")
+    public List<Ordine> getOrdersByRangeOfDates(@Param("dataInizio") LocalDateTime dataInizio, @Param("dataFine")LocalDateTime dataFine);
 
 }

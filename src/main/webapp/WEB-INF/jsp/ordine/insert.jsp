@@ -114,6 +114,12 @@
                                     </select>
                                     </spring:bind>
                                 </div>
+                                <div class="col-md-10" style="margin: 2rem 0">
+                                    <label for="fattorino" class="form-label">Fattorino</label>
+                                        <input type="text" id="fattorino"
+                                               class="form-control ${status.error ? 'is-invalid' : ''}"
+                                               placeholder="Inserire il fattorino">
+                                </div>
                             </div>
 
                             <div class="col-md-8" style="margin-left: 2rem" >

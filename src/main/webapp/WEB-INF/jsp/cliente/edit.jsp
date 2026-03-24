@@ -43,7 +43,7 @@
 			<div class="col-md-8 col-lg-6">
 				<div class='card shadow-sm'>
 					<div class='card-header' style="background-color: navajowhite">
-						<h5 style="padding: 1rem; margin-left: 1rem;">Inserisci nuovo cliente</h5>
+						<h5 style="padding: 1rem; margin-left: 1rem;">Modifica cliente</h5>
 					</div>
 					<div class='card-body p-4' style="background-color: floralwhite">
 
@@ -83,6 +83,15 @@
 										   value="${insert_cliente_attr.indirizzo }" required>
 								</spring:bind>
 								<form:errors path="indirizzo" cssClass="error_field"/>
+							</div>
+
+							<div class="col-md-4" style="margin-bottom: 1rem">
+								<label for="attivo" class="form-label">Status</label>
+								<select class="form-select" id="attivo" name="attivo">
+									<option value="" selected> - Selezionare -</option>
+									<option value=true  ${insert_cliente_attr.attivo == 'true'?'selected':''}>Attivo</option>
+									<option value=false  ${insert_cliente_attr.attivo == 'false'?'selected':''}>Disattivo</option>
+								</select>
 							</div>
 
 

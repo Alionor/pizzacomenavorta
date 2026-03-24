@@ -1,13 +1,16 @@
 package it.prova.pizzacomenavorta.service.ordine;
 
+import it.prova.pizzacomenavorta.dto.StatisticheDTO;
+import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.model.Ordine;
 import it.prova.pizzacomenavorta.model.Pizza;
 import it.prova.pizzacomenavorta.repository.ordine.OrdineRepository;
-import it.prova.pizzacomenavorta.repository.pizza.PizzaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 
@@ -77,4 +80,50 @@ public class OrdineServiceImpl implements OrdineService {
     public List<Ordine> findByExample(Ordine example) {
           return ordineRepository.findByExample(example);
     }
+
+    private Float calcolaCostiTotali(LocalDateTime dataInizio, LocalDateTime dataFine) {
+        List<Ordine> ordini = ordineRepository.getOrdersByRangeOfDates(dataInizio, dataFine);
+        return ordini.stream()
+                .flatMap(ordine -> ordine.getPizze()
+                        .stream())
+                .map(pizza -> pizza.getPrezzoBase())
+                .reduce(0f, Float::sum);
+    }
+
+    private Float calcolaRicaviTotali(LocalDateTime dataInizio, LocalDateTime dataFine) {
+        List<Ordine> ordini = ordineRepository.getOrdersByRangeOfDates(dataInizio, dataFine);
+        return ordini.stream().map(ordine -> ordine.getCostoTotaleOrdine())
+                .reduce(0F, Float::sum);
+    }
+
+    private Integer calcolaNumeroOrdiniTotali(LocalDateTime dataInizio, LocalDateTime dataFine) {
+        List<Ordine> ordini = ordineRepository.getOrdersByRangeOfDates(dataInizio, dataFine);
+        return ordini.size();
+    }
+
+    private Integer calcolaNumeroPizzeTotali(LocalDateTime dataInizio, LocalDateTime dataFine) {
+        List<Ordine> ordini = ordineRepository.getOrdersByRangeOfDates(dataInizio, dataFine);
+        return ordini.stream()
+                .flatMap(ordine -> ordine.getPizze()
+                        .stream()).toList().size();
+    }
+
+    private List<Cliente> calcolaClientiVirtuosi(LocalDateTime dataInizio, LocalDateTime dataFine) {
+        List<Ordine> ordini = ordineRepository.getOrdersByRangeOfDates(dataInizio, dataFine);
+        return ordini.stream().filter(ordine -> ordine.getCostoTotaleOrdine() > 100).toList()
+                .stream().map(ordine -> ordine.getCliente()).toList();
+    }
+
+    public StatisticheDTO getStatistiche(LocalDateTime dataInizio, LocalDateTime dataFine) {
+
+        StatisticheDTO stat = new StatisticheDTO();
+        stat.setRicaviTotali(calcolaRicaviTotali(dataInizio, dataFine));
+        stat.setCostiTotali(calcolaCostiTotali(dataInizio, dataFine));
+        stat.setNumeroOrdiniTotali(calcolaNumeroOrdiniTotali(dataInizio, dataFine));
+        stat.setNumeroPizzeTotali(calcolaNumeroPizzeTotali(dataInizio, dataFine));
+        stat.setClientiVirtuosi(calcolaClientiVirtuosi(dataInizio, dataFine));
+        return stat;
+    }
+
+
 }
