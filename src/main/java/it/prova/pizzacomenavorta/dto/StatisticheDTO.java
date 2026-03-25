@@ -18,6 +18,11 @@ public class StatisticheDTO {
     private Integer numeroPizzeTotali;
     @NotNull
     private List<Cliente> clientiVirtuosi;
+    @NotNull
+    private List<ClienteSpecialDTO> clientiSilver;
+    @NotNull
+    private List<ClienteSpecialDTO> clientiGold;
+
 
     public Float getRicaviTotali() {
         return ricaviTotali;
@@ -57,6 +62,22 @@ public class StatisticheDTO {
 
     public void setClientiVirtuosi(List<Cliente> clientiVirtuosi) {
         this.clientiVirtuosi = clientiVirtuosi;
+    }
+
+    public List<ClienteSpecialDTO> getClientiSilver() {
+        return clientiSilver;
+    }
+
+    public void setClientiSilver(List<ClienteSpecialDTO> clientiSilver) {
+        this.clientiSilver = clientiSilver;
+    }
+
+    public List<ClienteSpecialDTO> getClientiGold() {
+        return clientiGold;
+    }
+
+    public void setClientiGold(List<ClienteSpecialDTO> clientiGold) {
+        this.clientiGold = clientiGold;
     }
 
     @Override

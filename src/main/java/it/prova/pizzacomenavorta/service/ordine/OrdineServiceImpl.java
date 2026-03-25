@@ -1,6 +1,7 @@
 package it.prova.pizzacomenavorta.service.ordine;
 
 import it.prova.pizzacomenavorta.dto.ClienteConCountDTO;
+import it.prova.pizzacomenavorta.dto.ClienteSpecialDTO;
 import it.prova.pizzacomenavorta.dto.StatisticheDTO;
 import it.prova.pizzacomenavorta.model.Cliente;
 import it.prova.pizzacomenavorta.model.Ordine;
@@ -115,6 +116,7 @@ public class OrdineServiceImpl implements OrdineService {
                 .stream().map(ordine -> ordine.getCliente()).toList();
     }
 
+    @Override
     public StatisticheDTO getStatistiche(LocalDateTime dataInizio, LocalDateTime dataFine) {
 
         StatisticheDTO stat = new StatisticheDTO();
@@ -123,13 +125,23 @@ public class OrdineServiceImpl implements OrdineService {
         stat.setNumeroOrdiniTotali(calcolaNumeroOrdiniTotali(dataInizio, dataFine));
         stat.setNumeroPizzeTotali(calcolaNumeroPizzeTotali(dataInizio, dataFine));
         stat.setClientiVirtuosi(calcolaClientiVirtuosi(dataInizio, dataFine));
+        stat.setClientiSilver(caricaClientiSilver());
+        stat.setClientiGold(caricaClientiGold());
         return stat;
     }
 
+    @Override
     public List<ClienteConCountDTO> contaOrdiniCliente() {
         return ordineRepository.listClientsWithOrdersNumber();
     }
 
+    private List<ClienteSpecialDTO> caricaClientiSilver() {
+        return ordineRepository.listSilverClient();
+    }
+
+    private List<ClienteSpecialDTO> caricaClientiGold() {
+        return ordineRepository.listGoldClient();
+    }
 
 
 }

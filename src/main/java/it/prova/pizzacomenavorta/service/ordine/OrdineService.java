@@ -1,6 +1,7 @@
 package it.prova.pizzacomenavorta.service.ordine;
 
 import it.prova.pizzacomenavorta.dto.ClienteConCountDTO;
+import it.prova.pizzacomenavorta.dto.ClienteSpecialDTO;
 import it.prova.pizzacomenavorta.dto.StatisticheDTO;
 import it.prova.pizzacomenavorta.model.Ordine;
 

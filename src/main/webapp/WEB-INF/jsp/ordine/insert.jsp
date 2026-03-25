@@ -137,9 +137,13 @@
                                 </div>
                                 <span id="silver" class="hidden">
                                     Il costo totale dell'ordine viene scontato del 10% per i clienti SILVER.
+                                    <br>
+                                    Il totale senza sconto risulta essere <span id="totaleBase">${totaleBase}</span>.
                                 </span>
                                 <span id="gold" class="hidden">
                                     Il costo totale dell'ordine viene scontato del 20% per i clienti GOLD.
+                                    <br>
+                                    Il totale senza sconto risulta essere <span id="totaleBase">${totaleBase}</span>.
                                 </span>
                             </div>
 
@@ -170,6 +174,7 @@
 
         const checkbox = document.querySelectorAll(".pizza-checkbox");
         const costoTotale = document.getElementById("costoTotaleOrdine");
+        const totaleBaseSpan = document.getElementById("totaleBase");
 
 
         checkbox.forEach(cb => cb.addEventListener("change", silverGoldClient));
@@ -190,14 +195,16 @@
                     totale += parseFloat(cb.dataset.prezzo);
                 }
             });
-            totale = totale * 1.15;
-            console.log(totale);
 
-            if (numeroOrdini === 1) {
+            totale = totale * 1.15;
+
+            if (numeroOrdini === 9) {
+                totaleBaseSpan.innerText = totale.toFixed(2);
                 silver.classList.remove("hidden");
                 totale = totale - (totale * 0.1)
                 costoTotale.value = totale.toFixed(2);
-            } else if (numeroOrdini > 2) {
+            } else if (numeroOrdini === 19) {
+                totaleBaseSpan.innerText = totale.toFixed(2);
                 gold.classList.remove("hidden");
                 totale = totale - (totale * 0.2)
                 costoTotale.value = totale.toFixed(2);
